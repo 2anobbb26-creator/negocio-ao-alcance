@@ -19,14 +19,15 @@ import {
 } from 'firebase/firestore';
 
 // ─── CONFIGURAÇÃO DO FIREBASE ──────────────────────────────
-// ⚠️ SUBSTITUA OS VALORES ABAIXO PELOS DO SEU PROJETO NO FIREBASE CONSOLE
+// ⚠️ SUBSTITUA OS VALORES ABAIXO PELAS SUAS CHAVES REAIS DO FIREBASE
 const firebaseConfig = {
-  apiKey: "SUA_API_KEY_AQUI",
-  authDomain: "SEU_PROJETO.firebaseapp.com",
-  projectId: "SEU_PROJETO_ID",
-  storageBucket: "SEU_PROJETO.appspot.com",
-  messagingSenderId: "SEU_SENDER_ID",
-  appId: "SEU_APP_ID"
+  apiKey: "AIzaSyDWPINcbRAUWxL2j6cbTYxof66qOhHl38w",
+  authDomain: "negocio-ao-alcance.firebaseapp.com",
+  projectId: "negocio-ao-alcance",
+  storageBucket: "negocio-ao-alcance.firebasestorage.app",
+  messagingSenderId: "925789845874",
+  appId: "1:925789845874:web:e5aba521e7d6fef17405eb",
+  measurementId: "G-63GCF5Z85F"
 };
 
 // Inicializa o Firebase
@@ -43,7 +44,7 @@ export const authService = {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       
-      // Verifica se o e-mail foi verificado (se você usa verificação)
+      // Verifica se o e-mail foi verificado
       if (!userCredential.user.emailVerified) {
         return { success: false, error: 'EMAIL_NOT_VERIFIED', user: userCredential.user };
       }
