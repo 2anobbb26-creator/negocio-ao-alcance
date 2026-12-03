@@ -19,7 +19,7 @@ import {
 } from 'firebase/firestore';
 
 // ─── CONFIGURAÇÃO DO FIREBASE ──────────────────────────────
-// ⚠️ SUBSTITUA OS VALORES ABAIXO PELAS SUAS CHAVES REAIS DO FIREBASE
+// ⚠️ COLOQUE SUAS CHAVES REAIS AQUI
 const firebaseConfig = {
   apiKey: "AIzaSyDWPINcbRAUWxL2j6cbTYxof66qOhHl38w",
   authDomain: "negocio-ao-alcance.firebaseapp.com",
@@ -33,22 +33,19 @@ const firebaseConfig = {
 // Inicializa o Firebase
 const app = initializeApp(firebaseConfig);
 
-// Exporta as instâncias do Auth e Firestore para uso em outros arquivos
+// Exporta as instâncias do Auth e Firestore
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 // ─── SERVIÇOS DE AUTENTICAÇÃO E DADOS ──────────────────────
 export const authService = {
-  // 1. Login com E-mail e Senha
+  // 1. Login
   login: async (email, password) => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      
-      // Verifica se o e-mail foi verificado
       if (!userCredential.user.emailVerified) {
         return { success: false, error: 'EMAIL_NOT_VERIFIED', user: userCredential.user };
       }
-
       return { success: true, user: userCredential.user };
     } catch (error) {
       console.error("Erro no login:", error);
@@ -60,15 +57,11 @@ export const authService = {
     }
   },
 
-  // 2. Registro de novo usuário
+  // 2. Registro
   register: async (email, password, name, phone) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      
-      // Atualiza o nome no perfil do Auth
       await updateProfile(userCredential.user, { displayName: name });
-
-      // Salva dados adicionais no Firestore
       await setDoc(doc(db, "users", userCredential.user.uid), {
         name,
         email,
@@ -76,7 +69,6 @@ export const authService = {
         createdAt: new Date().toISOString(),
         favorites: []
       });
-
       return { success: true, user: userCredential.user };
     } catch (error) {
       console.error("Erro no registro:", error);
@@ -98,12 +90,12 @@ export const authService = {
     }
   },
 
-  // 4. Observador de Estado de Autenticação (usado no App.js)
+  // 4. Observador
   onAuthStateChanged: (callback) => {
     return onAuthStateChanged(auth, callback);
   },
 
-  // 5. Recuperação de Senha (Esqueceu a senha)
+  // 5. Recuperação de Senha
   resetPassword: async (email) => {
     try {
       await sendPasswordResetEmail(auth, email);
@@ -117,8 +109,6 @@ export const authService = {
     }
   },
 
-  // ─── SISTEMA DE FAVORITOS (Firestore) ──────────────────────
-  
   // 6. Adicionar Favorito
   addFavorite: async (uid, businessId) => {
     try {
@@ -147,7 +137,7 @@ export const authService = {
     }
   },
 
-  // 8. Buscar dados do usuário (incluindo favoritos)
+  // 8. Buscar dados do usuário
   getUserData: async (uid) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -159,6 +149,22 @@ export const authService = {
       }
     } catch (error) {
       console.error("Erro ao buscar dados do usuário:", error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // 9. Buscar Apenas Favoritos (Adicionada para corrigir o erro)
+  getFavorites: async (uid) => {
+    try {
+      const userRef = doc(db, "users", uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        return { success: true, data: userSnap.data().favorites || [] };
+      } else {
+        return { success: false, error: "Usuário não encontrado." };
+      }
+    } catch (error) {
+      console.error("Erro ao buscar favoritos:", error);
       return { success: false, error: error.message };
     }
   }
