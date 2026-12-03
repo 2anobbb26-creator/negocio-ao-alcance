@@ -20,7 +20,7 @@ const MeusPlanos = React.lazy(() => import('./pages/MeusPlanos'));
 const Jornada = React.lazy(() => import('./pages/Jornada'));
 const Guia = React.lazy(() => import('./pages/Guia'));
 const Sobre = React.lazy(() => import('./pages/Sobre'));
-const Consultor = React.lazy(() => import('./pages/Consultor'));       // ⬅ NOVO
+const Consultor = React.lazy(() => import('./pages/Consultor'));
 const EmailVerification = React.lazy(() => import('./components/EmailVerification'));
 
 // ─── ANIMAÇÕES ─────────────────────────────────────────────
@@ -32,6 +32,10 @@ const pageEnter = keyframes`
 const shimmer = keyframes`
   0%   { background-position: -400px 0; }
   100% { background-position: 400px 0; }
+`;
+
+const spin = keyframes`
+  to { transform: rotate(360deg); }
 `;
 
 // ─── CONTAINERS ────────────────────────────────────────────
@@ -55,7 +59,7 @@ const PageWrapper = styled.div`
   will-change: opacity, transform;
 `;
 
-// ─── FALLBACK ──────────────────────────────────────────────
+// ─── FALLBACK E LOADING ────────────────────────────────────
 const SuspenseFallback = styled.div`
   min-height: 60vh;
   display: flex;
@@ -85,6 +89,25 @@ const LazyFallback = () => (
     <FallbackCard />
   </SuspenseFallback>
 );
+
+const InitialLoadingScreen = styled.div`
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a1530 0%, #0d1b3e 50%, #0a1530 100%);
+  gap: 20px;
+`;
+
+const Spinner = styled.div`
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(251, 191, 36, 0.2);
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: ${spin} 1s linear infinite;
+`;
 
 // ─── TRANSIÇÃO ─────────────────────────────────────────────
 const PageTransition = ({ children }) => {
@@ -241,11 +264,18 @@ function App() {
     setNeedsVerification(false);
   };
 
+  // Tela de carregamento inicial aprimorada (substitui o texto simples)
   if (loading) {
     return (
-      <div style={{ color: '#fff', textAlign: 'center', marginTop: '50px', fontSize: '1.2rem' }}>
-        Carregando...
-      </div>
+      <HelmetProvider>
+        <GlobalStyle />
+        <InitialLoadingScreen>
+          <Spinner />
+          <p style={{ color: '#a8b8d8', fontSize: '0.9rem', letterSpacing: '1px' }}>
+            Carregando seu negócio...
+          </p>
+        </InitialLoadingScreen>
+      </HelmetProvider>
     );
   }
 

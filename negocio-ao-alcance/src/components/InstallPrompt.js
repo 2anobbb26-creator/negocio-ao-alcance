@@ -2,228 +2,201 @@ import React, { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const slideUp = keyframes`
-  from { opacity: 0; transform: translateY(100%); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+`;
+
+const Banner = styled.div`
+  position: fixed;
+  /* No celular, sobe 80px para não bater no menu inferior. No PC fica a 20px do chão */
+  bottom: ${props => props.isMobile ? '80px' : '20px'};
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 500px;
+  background: linear-gradient(145deg, #0d1b3e 0%, #0a1530 100%);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  animation: ${slideUp} 0.4s ease-out;
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    bottom: 80px; /* Garante que fique acima do menu mobile */
+    width: calc(100% - 24px);
+    padding: 14px 16px;
+  }
+`;
+
+const Content = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+
+  .icon {
+    font-size: 1.8rem;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      color: #fff;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    
+    span {
+      color: #a8b8d8;
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
+  }
+`;
+
+const Actions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const InstallBtn = styled.button`
+  background: #fbbf24;
+  color: #0a1530;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: #f59e0b;
+    transform: scale(1.05);
+  }
+`;
+
+const CloseBtn = styled.button`
+  background: transparent;
+  border: none;
+  color: #8899aa;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #ef4444;
+  }
 `;
 
 const InstallPrompt = () => {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [visible, setVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
-  const [isStandalone, setIsStandalone] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Detecta iOS
-    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    setIsIOS(iOS);
+    // Detecta se é mobile e se é iOS
+    const checkDevice = () => {
+      setIsMobile(window.innerWidth <= 768);
+      
+      const userAgent = window.navigator.userAgent.toLowerCase();
+      const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
+      setIsIOS(isIOSDevice);
+    };
 
-    // Detecta se já está instalado (standalone)
-    const standalone = window.matchMedia('(display-mode: standalone)').matches 
-      || window.navigator.standalone === true;
-    setIsStandalone(standalone);
+    checkDevice();
+    window.addEventListener('resize', checkDevice);
 
-    // Não mostra se já está instalado
-    if (standalone) return;
-
-    // Verifica se o usuário já dispensou recentemente
-    const dismissed = localStorage.getItem('installPromptDismissed');
-    if (dismissed) {
-      const dismissedTime = parseInt(dismissed);
-      const daysSinceDismissed = (Date.now() - dismissedTime) / (1000 * 60 * 60 * 24);
-      if (daysSinceDismissed < 7) return; // Não mostra por 7 dias
+    // Verifica se o usuário já fechou o banner recentemente
+    const isDismissed = localStorage.getItem('pwa_banner_dismissed');
+    if (isDismissed) {
+      const dismissedTime = parseInt(isDismissed, 10);
+      if (Date.now() - dismissedTime < 3 * 24 * 60 * 60 * 1000) { // 3 dias
+        return;
+      }
     }
 
+    // Se for iOS, mostra o banner com instruções manuais
+    if (/iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase()) && !window.navigator.standalone) {
+      setIsVisible(true);
+    }
+
+    // Evento padrão para Android/Chrome
     const handler = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      setVisible(true);
+      setIsVisible(true);
     };
 
     window.addEventListener('beforeinstallprompt', handler);
 
-    // Se for iOS, mostra o banner manualmente após 3 segundos
-    if (iOS) {
-      const timer = setTimeout(() => setVisible(true), 3000);
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('beforeinstallprompt', handler);
-      };
-    }
+    window.addEventListener('appinstalled', () => {
+      setIsVisible(false);
+      setDeferredPrompt(null);
+    });
 
-    return () => window.removeEventListener('beforeinstallprompt', handler);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('resize', checkDevice);
+    };
   }, []);
 
-  const handleInstall = async () => {
-    if (isIOS) {
-      // iOS não suporta o prompt automático
-      return;
-    }
-
+  const handleInstallClick = async () => {
     if (!deferredPrompt) return;
-    
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
-    console.log('📱 Instalação:', outcome);
     
-    setDeferredPrompt(null);
-    setVisible(false);
-
     if (outcome === 'accepted') {
-      localStorage.setItem('installPromptDismissed', Date.now().toString());
+      console.log('Usuário instalou o app');
     }
+    setDeferredPrompt(null);
+    setIsVisible(false);
   };
 
   const handleDismiss = () => {
-    setVisible(false);
-    localStorage.setItem('installPromptDismissed', Date.now().toString());
+    setIsVisible(false);
+    localStorage.setItem('pwa_banner_dismissed', Date.now().toString());
   };
 
-  if (!visible || isStandalone) return null;
+  if (!isVisible) return null;
 
   return (
-    <Banner>
-      <BannerContent>
-        <BannerIcon>📱</BannerIcon>
-        <BannerText>
-          <BannerTitle>Instale o app!</BannerTitle>
-          <BannerSubtitle>
+    <Banner isMobile={isMobile}>
+      <Content>
+        <span className="icon">{isIOS ? '🍎' : '📱'}</span>
+        <div className="text">
+          <strong>Instale o Negócio ao Alcance</strong>
+          <span>
             {isIOS 
-              ? 'Toque em Compartilhar → Adicionar à Tela de Início'
-              : 'Acesso rápido direto da sua tela inicial'}
-          </BannerSubtitle>
-        </BannerText>
-      </BannerContent>
-
-      <BannerActions>
+              ? 'Toque em Compartilhar ↑ e depois em "Adicionar à Tela de Início".' 
+              : 'Acesso rápido e offline direto na sua tela inicial.'}
+          </span>
+        </div>
+      </Content>
+      
+      <Actions>
         {!isIOS && (
-          <InstallButton onClick={handleInstall}>
-            Instalar
-          </InstallButton>
+          <InstallBtn onClick={handleInstallClick}>Baixar App</InstallBtn>
         )}
-        <DismissButton onClick={handleDismiss}>
-          Agora não
-        </DismissButton>
-      </BannerActions>
+        <CloseBtn onClick={handleDismiss} title="Fechar">✕</CloseBtn>
+      </Actions>
     </Banner>
   );
 };
 
 export default InstallPrompt;
-
-/* ========== ESTILOS ========== */
-
-const Banner = styled.div`
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 420px;
-  width: calc(100% - 32px);
-  background: linear-gradient(135deg, #0d1b3e 0%, #1e3a8a 100%);
-  border: 1px solid rgba(74, 140, 247, 0.35);
-  border-radius: 18px;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: 
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(74, 140, 247, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  z-index: 9999;
-  animation: ${slideUp} 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  backdrop-filter: blur(20px);
-
-  @media (max-width: 480px) {
-    bottom: 12px;
-    padding: 14px 16px;
-    gap: 12px;
-  }
-`;
-
-const BannerContent = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-`;
-
-const BannerIcon = styled.div`
-  font-size: 2rem;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(74, 140, 247, 0.15);
-  border-radius: 14px;
-  border: 1px solid rgba(74, 140, 247, 0.25);
-`;
-
-const BannerText = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const BannerTitle = styled.div`
-  color: #e8eef7;
-  font-size: 0.95rem;
-  font-weight: 800;
-  margin-bottom: 3px;
-  letter-spacing: -0.2px;
-`;
-
-const BannerSubtitle = styled.div`
-  color: #a8b8d8;
-  font-size: 0.78rem;
-  line-height: 1.4;
-`;
-
-const BannerActions = styled.div`
-  display: flex;
-  gap: 8px;
-`;
-
-const InstallButton = styled.button`
-  flex: 1;
-  padding: 11px 20px;
-  background: linear-gradient(135deg, #3d7eeb 0%, #4a8cf7 50%, #6b7cf7 100%);
-  border: none;
-  border-radius: 12px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  letter-spacing: 0.4px;
-  box-shadow: 0 4px 12px rgba(74, 140, 247, 0.35);
-
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(74, 140, 247, 0.45);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-`;
-
-const DismissButton = styled.button`
-  padding: 11px 16px;
-  background: transparent;
-  border: 1px solid rgba(168, 184, 216, 0.2);
-  border-radius: 12px;
-  color: #8899aa;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #e8eef7;
-    border-color: rgba(168, 184, 216, 0.35);
-  }
-`;

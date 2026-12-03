@@ -342,27 +342,27 @@ const CONHECIMENTO = [
 
   // ─── DÚVIDAS DE NEGÓCIO ──────────────────────────────────
   {
-    keywords: ['mei', 'abrir mei', 'microempreendedor', 'cnpj'],
+    keywords: ['mei', 'abrir mei', 'microempreendedor', 'cnpj', 'formalizar', 'formalização'],
     pergunta: 'Como abrir um MEI?',
     resposta: 'O MEI custa menos de R$ 70/mês e libera CNPJ, nota fiscal e INSS.\n\nPara abrir:\n1) Acesse gov.br/mei\n2) Preencha seus dados\n3) Escolha a atividade (CNAE)\n4) Pague o primeiro DAS\n\nÉ tudo online e gratuito!'
   },
   {
-    keywords: ['nota fiscal', 'emitir nota', 'rpa', 'emissor'],
+    keywords: ['nota fiscal', 'emitir nota', 'rpa', 'emissor', 'nota'],
     pergunta: 'Como emitir nota fiscal?',
     resposta: 'Se você é MEI, use o Emissor Nacional de Nota Fiscal (grátis).\n\nSe é autônomo, pode emitir RPA pela prefeitura.\n\nEmita sempre, mesmo quando não for obrigatório: protege você e comprova renda.'
   },
   {
-    keywords: ['preço', 'precificar', 'quanto cobrar', 'preço de custo', 'margem', 'lucro'],
+    keywords: ['preço', 'precificar', 'quanto cobrar', 'preço de custo', 'margem', 'lucro', 'valor'],
     pergunta: 'Como precificar meu serviço?',
     resposta: 'A fórmula é:\n\n(Custos diretos + Mão de obra + Custos fixos) ÷ (1 − Margem)\n\nExemplo: se gasta R$ 20 de material, R$ 80 de mão de obra e R$ 15 de custos fixos, e quer 40% de margem:\n(20+80+15) ÷ (1-0,4) = R$ 191,67'
   },
   {
-    keywords: ['cliente', 'primeiro cliente', 'vender', 'conseguir clientes', 'clientes'],
+    keywords: ['cliente', 'primeiro cliente', 'vender', 'conseguir clientes', 'clientes', 'vendas'],
     pergunta: 'Como conseguir os primeiros clientes?',
     resposta: 'Comece com quem você conhece (amigos, família), monte um Instagram simples, entre em grupos do bairro, ofereça um desconto agressivo em troca de depoimento e faça parcerias.\n\nMeta realista: 3 clientes na 1ª semana, 10 no primeiro mês.'
   },
   {
-    keywords: ['separar', 'finanças', 'conta', 'dinheiro', 'pj', 'pf'],
+    keywords: ['separar', 'finanças', 'conta', 'dinheiro', 'pj', 'pf', 'organizar'],
     pergunta: 'Como separar finanças pessoais e do negócio?',
     resposta: 'Abra uma conta PJ grátis (Nubank, Inter, Cora), defina seu pró-labore mensal, registre tudo em planilha ou app, reserve 10% para emergência e separe o valor dos impostos.\n\nTrate seu negócio como um cliente.'
   },
@@ -377,22 +377,22 @@ const CONHECIMENTO = [
     resposta: 'Registre todo dinheiro que entra e sai (planilha ou app), separe por categoria (Vendas, Materiais, Impostos), projete os próximos 30 dias e reserve 30 min toda sexta-feira para atualizar.\n\nÉ o hábito que salva empresas.'
   },
   {
-    keywords: ['mvp', 'mínimo viável', 'validar', 'testar'],
+    keywords: ['mvp', 'mínimo viável', 'validar', 'testar', 'protótipo'],
     pergunta: 'O que é MVP?',
     resposta: 'MVP é a versão mais simples do negócio que já permite testar se as pessoas querem comprar.\n\nEx: se quer fazer bolos, venda para 5 vizinhos antes de comprar a batedeira profissional.\n\nConverse com 10 pessoas; se 3 disserem "eu compraria", é sinal verde.'
   },
   {
-    keywords: ['cliente difícil', 'reclamação', 'insatisfeito', 'reclamar'],
+    keywords: ['cliente difícil', 'reclamação', 'insatisfeito', 'reclamar', 'problema'],
     pergunta: 'Como lidar com clientes difíceis?',
     resposta: '1) Respire antes de responder\n2) Escute sem interromper\n3) Use a fórmula "Empatia + Solução"\n4) Seja firme mas educado\n5) Saiba dizer "não" se o cliente for abusivo\n\nClientes insatisfeitos bem atendidos viram os mais fiéis.'
   },
   {
-    keywords: ['mei me ltda', 'qual escolher', 'tipo de empresa', 'mei ou me'],
+    keywords: ['mei me ltda', 'qual escolher', 'tipo de empresa', 'mei ou me', 'ltda', 'sociedade'],
     pergunta: 'MEI, ME ou LTDA?',
     resposta: 'MEI: até R$ 81 mil/ano, imposto fixo (~R$ 70/mês), 1 funcionário.\n\nME: até R$ 360 mil/ano, Simples Nacional (4-19%), sem limite de funcionários.\n\nLTDA: para sócios.\n\nComece como MEI e migre para ME quando estourar o limite.'
   },
 
-  // ─── NOVAS PERGUNTAS (X) ─────────────────────────────────
+  // ─── NOVAS PERGUNTAS ─────────────────────────────────────
   {
     keywords: ['medo', 'tenho medo', 'receio', 'insegurança', 'inseguro', 'travado', 'bloqueado'],
     pergunta: 'Medo de empreender',
@@ -409,7 +409,7 @@ const CONHECIMENTO = [
     resposta: 'Se você está perdido, siga esse roteiro:\n\n1) Descubra o que você sabe fazer bem (habilidades)\n2) Veja quanto pode investir (orçamento)\n3) Escolha um negócio que combine com os dois\n4) Faça um plano simples de ação\n5) Comece com 1 cliente\n\nNão tente abraçar o mundo, foque em dar o primeiro passo. O resto vem com o tempo! 🚀'
   },
   {
-    keywords: ['quanto custa', 'custo', 'investimento', 'preciso de dinheiro'],
+    keywords: ['quanto custa', 'custo', 'investimento', 'preciso de dinheiro', 'capital'],
     pergunta: 'Quanto custa começar',
     resposta: 'Depende do negócio! Tem ideias que começam com R$ 0 (usando só o celular e internet) e outras que exigem mais.\n\nAqui no app você pode filtrar por investimento. Se você tem pouco, comece com negócios de serviços digitais (artes, currículos, social media).\n\nO importante é começar com o que tem e crescer aos poucos. 💰'
   },
@@ -419,7 +419,7 @@ const CONHECIMENTO = [
     resposta: 'Depende do negócio e do seu esforço. Mas em média:\n\n• Serviços digitais (artes, currículo): 1 a 2 meses\n• Alimentação caseira (bolos, doces): 2 a 3 meses\n• Serviços físicos (limpeza, reparos): 3 a 6 meses\n\nO importante é ter constância. Não desanime nos primeiros meses! 💪'
   },
   {
-    keywords: ['sozinho', 'sem sócio', 'preciso de sócio', 'sócio'],
+    keywords: ['sozinho', 'sem sócio', 'preciso de sócio', 'sócio', 'parceiro'],
     pergunta: 'Preciso de sócio?',
     resposta: 'Não! A maioria dos negócios pode ser tocada sozinho no começo.\n\nSócio só é bom quando:\n• Você já tem clientes e precisa dividir tarefas\n• Falta uma habilidade essencial (ex: um técnico e um vendedor)\n\nNo início, menos gente = menos dor de cabeça e mais lucro pra você. Comece solo e cresça com segurança. 🚀'
   },
@@ -454,7 +454,7 @@ const CONHECIMENTO = [
     resposta: 'Vendas baixas geralmente são sintoma de:\n\n1) Falta de divulgação (você aparece todos os dias?)\n2) Público errado (está falando com quem realmente compra?)\n3) Preço desalinhado\n4) Oferta confusa (as pessoas entendem o que você vende?)\n\nEscolha um ponto e melhore essa semana. Vendas é teste e ajuste constante! 📈'
   },
   {
-    keywords: ['concorrente', 'concorrência', 'competição', 'concorrente forte'],
+    keywords: ['concorrente', 'concorrência', 'competição', 'concorrente forte', 'competir'],
     pergunta: 'E se tiver concorrência?',
     resposta: 'Concorrência é bom sinal! Significa que existe mercado.\n\nO segredo é se diferenciar:\n• Atendimento mais humano\n• Preço justo com qualidade\n• Especialize em um nicho\n• Crie uma identidade visual única\n\nVocê não precisa ser o melhor do mundo, só o melhor pra um grupo específico. 🎯'
   },
@@ -464,7 +464,7 @@ const CONHECIMENTO = [
     resposta: 'Um plano simples em 5 etapas:\n\n1) Onde estou hoje? (faturamento atual)\n2) Onde quero chegar? (meta em 3 meses)\n3) O que preciso fazer pra chegar lá?\n4) Quais obstáculos podem aparecer?\n5) Como vou medir se está funcionando?\n\nEscreva, revise toda semana e ajuste. Planejamento é bússola, não trilho. 🗺️'
   },
   {
-    keywords: ['estresse', 'ansiedade', 'desanimado', 'cansaço', 'esgotado', 'burnout'],
+    keywords: ['estresse', 'ansiedade', 'desanimado', 'cansaço', 'esgotado', 'burnout', 'desistir'],
     pergunta: 'Saúde mental do empreendedor',
     resposta: 'Empreender cansa! É normal sentir ansiedade e desânimo.\n\nO que ajuda:\n• Reserve 1 dia da semana pra descansar\n• Faça atividade física (mesmo 15 min)\n• Converse com outros empreendedores\n• Celebre pequenas vitórias\n• Aceite que não vai dar conta de tudo\n\nVocê não é uma máquina. Cuidar de si é parte do negócio. 💙'
   },
@@ -475,23 +475,57 @@ const CONHECIMENTO = [
   }
 ];
 
+// ─── FUNÇÃO DE BUSCA INTELIGENTE (SCORE) ───────────────────
 const getResposta = (texto) => {
+  // Normaliza o texto do usuário: minúsculo, sem acentos, sem pontuação
   const t = texto
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\s]/g, '')
     .trim();
 
-  // Se a mensagem for muito curta (ex: "oi"), só procura por saudações
-  // para evitar conflito com outras palavras-chave.
+  if (!t) return 'Pode digitar sua dúvida que eu te ajudo! 😊';
+
+  let melhorResposta = null;
+  let maiorScore = 0;
+
   for (const item of CONHECIMENTO) {
-    if (item.keywords.some(kw => {
-      const kwNorm = kw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      return t === kwNorm || t.includes(kwNorm);
-    })) {
-      return item.resposta;
+    let score = 0;
+    
+    for (const kw of item.keywords) {
+      // Normaliza a palavra-chave também
+      const kwNorm = kw
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s]/g, '')
+        .trim();
+
+      // Se a frase for EXATAMENTE a palavra-chave, ganha muitos pontos
+      if (t === kwNorm) {
+        score += 10;
+      } 
+      // Se a palavra-chave estiver contida na frase, ganha pontos
+      else if (t.includes(kwNorm)) {
+        // Palavras maiores valem mais pontos (ex: "microempreendedor" vale mais que "mei")
+        score += kwNorm.length > 3 ? 3 : 1;
+      }
+    }
+
+    // Atualiza a melhor resposta se o score for maior
+    if (score > maiorScore) {
+      maiorScore = score;
+      melhorResposta = item.resposta;
     }
   }
+
+  // Se encontrou uma resposta com pontuação mínima, retorna ela
+  if (maiorScore > 0) {
+    return melhorResposta;
+  }
+
+  // Resposta padrão se não achar nada
   return 'Ainda não tenho a resposta para isso, mas recomendo dar uma olhada no nosso **Guia do Empreendedor**, lá tem vários artigos que podem te ajudar!\n\nSe a dúvida persistir, tente reformular com palavras mais simples (ex: "MEI", "precificar", "nota fiscal").';
 };
 
