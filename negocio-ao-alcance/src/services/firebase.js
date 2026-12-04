@@ -7,7 +7,7 @@ import {
   onAuthStateChanged,
   sendPasswordResetEmail,
   updateProfile,
-  sendEmailVerification // <-- ADICIONADO AQUI
+  sendEmailVerification 
 } from 'firebase/auth';
 import { 
   getFirestore, 
@@ -114,7 +114,7 @@ export const authService = {
     }
   },
 
-  // 6. Reenviar E-mail de Verificação (NOVA FUNÇÃO)
+  // 6. Reenviar E-mail de Verificação
   resendVerificationEmail: async () => {
     try {
       const user = auth.currentUser;
@@ -129,7 +129,27 @@ export const authService = {
     }
   },
 
-  // 7. Adicionar Favorito
+  // 7. 🆕 Verificar se o E-mail foi confirmado (Adicionada agora)
+  checkEmailVerified: async () => {
+    try {
+      const user = auth.currentUser;
+      if (!user) return { success: false, error: "Nenhum usuário logado." };
+
+      // Recarrega os dados do Firebase para checar a verificação
+      await user.reload(); 
+      
+      if (auth.currentUser.emailVerified) {
+        return { success: true, verified: true };
+      } else {
+        return { success: true, verified: false };
+      }
+    } catch (error) {
+      console.error("Erro ao verificar e-mail:", error);
+      return { success: false, error: "Erro ao verificar. Tente novamente." };
+    }
+  },
+
+  // 8. Adicionar Favorito
   addFavorite: async (uid, businessId) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -143,7 +163,7 @@ export const authService = {
     }
   },
 
-  // 8. Remover Favorito
+  // 9. Remover Favorito
   removeFavorite: async (uid, businessId) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -157,7 +177,7 @@ export const authService = {
     }
   },
 
-  // 9. Buscar dados do usuário
+  // 10. Buscar dados do usuário
   getUserData: async (uid) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -173,7 +193,7 @@ export const authService = {
     }
   },
 
-  // 10. Buscar Apenas Favoritos
+  // 11. Buscar Apenas Favoritos
   getFavorites: async (uid) => {
     try {
       const userRef = doc(db, "users", uid);
