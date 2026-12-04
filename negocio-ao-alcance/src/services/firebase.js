@@ -45,6 +45,8 @@ export const authService = {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       if (!userCredential.user.emailVerified) {
+        // Se não estiver verificado, desloga e avisa
+        await signOut(auth);
         return { success: false, error: 'EMAIL_NOT_VERIFIED', user: userCredential.user };
       }
       return { success: true, user: userCredential.user };
@@ -58,15 +60,16 @@ export const authService = {
     }
   },
 
-  // 2. Registro
+  // 2. Registro (AGORA DESLOGA APÓS CRIAR)
   register: async (email, password, name, phone) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(userCredential.user, { displayName: name });
       
-      // Envia o e-mail de verificação imediatamente após o cadastro
+      // 1. Envia o e-mail de verificação
       await sendEmailVerification(userCredential.user);
 
+      // 2. Salva os dados no Firestore
       await setDoc(doc(db, "users", userCredential.user.uid), {
         name,
         email,
@@ -74,7 +77,11 @@ export const authService = {
         createdAt: new Date().toISOString(),
         favorites: []
       });
-      return { success: true, user: userCredential.user };
+
+      // 3. 🛠️ FORÇA O LOGOUT para que ele só entre após verificar
+      await signOut(auth);
+
+      return { success: true };
     } catch (error) {
       console.error("Erro no registro:", error);
       let message = "Erro ao criar conta.";
@@ -129,13 +136,12 @@ export const authService = {
     }
   },
 
-  // 7. 🆕 Verificar se o E-mail foi confirmado (Adicionada agora)
+  // 7. Verificar se o E-mail foi confirmado
   checkEmailVerified: async () => {
     try {
       const user = auth.currentUser;
       if (!user) return { success: false, error: "Nenhum usuário logado." };
 
-      // Recarrega os dados do Firebase para checar a verificação
       await user.reload(); 
       
       if (auth.currentUser.emailVerified) {

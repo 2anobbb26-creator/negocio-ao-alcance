@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
-import { authService, auth } from '../services/firebase';
+import { authService } from '../services/firebase';
 
 const fadeInUp = keyframes`
   from { opacity: 0; transform: translateY(20px); }
@@ -211,6 +211,7 @@ const EmailVerification = ({ user, onVerified }) => {
     setLoading(true);
     setResendStatus({ text: '', type: '' });
 
+    // 🛠️ Chama a função do firebase.js em vez de user.reload()
     const result = await authService.checkEmailVerified();
 
     setLoading(false);
