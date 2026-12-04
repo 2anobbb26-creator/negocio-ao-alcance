@@ -329,25 +329,15 @@ const CONHECIMENTO = [
     pergunta: 'Despedida',
     resposta: 'Até logo! 👋 Volte sempre que precisar. Sucesso no seu empreendimento! 💙'
   },
-  {
-    keywords: ['quem e voce', 'quem é você', 'seu nome', 'o que voce faz', 'o que você faz', 'como funciona'],
-    pergunta: 'Sobre o Mentor',
-    resposta: 'Sou o Mentor Virtual do Negócio ao Alcance! 🧠\n\nFui criado para te ajudar com dúvidas sobre empreendedorismo, baseado no nosso Guia do Empreendedor.\n\nPosso te explicar sobre MEI, precificação, nota fiscal, clientes, finanças e muito mais. É só perguntar!'
-  },
-  {
-    keywords: ['me ajuda', 'ajuda', 'socorro', 'nao sei', 'não sei', 'duvida', 'dúvida', 'como faco', 'como faço', 'preciso de ajuda'],
-    pergunta: 'Ajuda',
-    resposta: 'Estou aqui para te ajudar! 🤝\n\nEu sou especialista em empreendedorismo e posso te orientar sobre:\n\n• 🏢 Formalização (MEI, CNPJ, nota fiscal)\n• 💰 Finanças (precificação, fluxo de caixa, lucro)\n• 📱 Marketing (Instagram, clientes, vendas)\n• 🧠 Mentalidade (medo de começar, lidar com erros)\n\nMe diga o que está te travando e eu te ajudo com o próximo passo!'
-  },
 
-  // ─── DÚVIDAS DE NEGÓCIO ──────────────────────────────────
+  // ─── DÚVIDAS DE NEGÓCIO CLÁSSICAS ─────────────────────────
   {
-    keywords: ['mei', 'abrir mei', 'microempreendedor', 'cnpj', 'formalizar', 'formalização'],
+    keywords: ['mei', 'abrir mei', 'microempreendedor', 'cnpj', 'formalizar'],
     pergunta: 'Como abrir um MEI?',
     resposta: 'O MEI custa menos de R$ 70/mês e libera CNPJ, nota fiscal e INSS.\n\nPara abrir:\n1) Acesse gov.br/mei\n2) Preencha seus dados\n3) Escolha a atividade (CNAE)\n4) Pague o primeiro DAS\n\nÉ tudo online e gratuito!'
   },
   {
-    keywords: ['nota fiscal', 'emitir nota', 'rpa', 'emissor', 'nota'],
+    keywords: ['nota fiscal', 'emitir nota', 'rpa', 'emissor', 'nf'],
     pergunta: 'Como emitir nota fiscal?',
     resposta: 'Se você é MEI, use o Emissor Nacional de Nota Fiscal (grátis).\n\nSe é autônomo, pode emitir RPA pela prefeitura.\n\nEmita sempre, mesmo quando não for obrigatório: protege você e comprova renda.'
   },
@@ -392,92 +382,66 @@ const CONHECIMENTO = [
     resposta: 'MEI: até R$ 81 mil/ano, imposto fixo (~R$ 70/mês), 1 funcionário.\n\nME: até R$ 360 mil/ano, Simples Nacional (4-19%), sem limite de funcionários.\n\nLTDA: para sócios.\n\nComece como MEI e migre para ME quando estourar o limite.'
   },
 
-  // ─── NOVAS PERGUNTAS ─────────────────────────────────────
+  // ─── NOVAS PERGUNTAS DO MENTOR (Foco em Dúvidas Reais) ────
   {
-    keywords: ['medo', 'tenho medo', 'receio', 'insegurança', 'inseguro', 'travado', 'bloqueado'],
-    pergunta: 'Medo de empreender',
-    resposta: 'É normal ter medo! 😰 Todo empreendedor sente isso no começo.\n\nO segredo é não deixar o medo te paralisar. Comece pequeno, teste sua ideia com poucos clientes e vá ajustando. Não precisa ser perfeito, precisa começar.\n\nLembre-se: quem não arrisca, não petisca! 🚀'
+    keywords: ['capital de giro', 'dinheiro para começar', 'reserva', 'investimento inicial'],
+    pergunta: 'Quanto preciso para começar?',
+    resposta: 'Além de comprar o material, você precisa de um "Capital de Giro". É o dinheiro para pagar as contas (luz, internet, transporte) até as vendas começarem a dar lucro.\n\nO ideal é ter uma reserva de 3 a 6 meses do seu custo de vida básico. Se não tiver, comece como serviço digital (custo quase zero) ou venda sob encomenda (não gasta com estoque).'
   },
   {
-    keywords: ['falir', 'medo de falir', 'prejuízo', 'perder dinheiro', 'não der certo'],
-    pergunta: 'Medo de falir',
-    resposta: 'O medo de falir é real, mas a falência geralmente acontece por falta de planejamento, não por azar.\n\nPara evitar:\n• Separe as finanças pessoais das do negócio\n• Tenha uma reserva de emergência\n• Comece com baixo investimento\n• Aprenda com os erros rápido\n\nFalir não é o fim, é aprendizado. Muitos grandes negócios começaram após uma queda. 💪'
+    keywords: ['sonegar', 'imposto', 'pagar imposto', 'das', 'simples nacional'],
+    pergunta: 'Preciso pagar impostos?',
+    resposta: 'Sim, pagar impostos é o que torna o seu negócio legal e permite emitir nota fiscal. Como MEI, você paga um valor fixo mensal (o DAS), que gira em torno de R$ 70.\n\nNão pagar impede que você venda para empresas, tome empréstimos no banco e pode gerar multas pesadas no futuro. O barato sai caro!'
   },
   {
-    keywords: ['estou perdido', 'não sei por onde começar', 'por onde começo', 'primeiro passo', 'começar'],
-    pergunta: 'Por onde começar',
-    resposta: 'Se você está perdido, siga esse roteiro:\n\n1) Descubra o que você sabe fazer bem (habilidades)\n2) Veja quanto pode investir (orçamento)\n3) Escolha um negócio que combine com os dois\n4) Faça um plano simples de ação\n5) Comece com 1 cliente\n\nNão tente abraçar o mundo, foque em dar o primeiro passo. O resto vem com o tempo! 🚀'
+    keywords: ['motivação', 'desanimado', 'desistir', 'cansado', 'sem clientes'],
+    pergunta: 'O negócio não está dando certo',
+    resposta: 'Todo negócio tem uma fase de "vale da morte", onde a empolgação inicial passa e os resultados ainda não chegaram.\n\nO segredo é não desistir antes do tempo. Reveja o seu produto: ele resolve o problema de alguém? Você está divulgando todos os dias? Peça feedback a amigos.\n\nÀs vezes, o que precisamos não é de um negócio novo, mas de uma estratégia nova para o mesmo negócio.'
   },
   {
-    keywords: ['quanto custa', 'custo', 'investimento', 'preciso de dinheiro', 'capital'],
-    pergunta: 'Quanto custa começar',
-    resposta: 'Depende do negócio! Tem ideias que começam com R$ 0 (usando só o celular e internet) e outras que exigem mais.\n\nAqui no app você pode filtrar por investimento. Se você tem pouco, comece com negócios de serviços digitais (artes, currículos, social media).\n\nO importante é começar com o que tem e crescer aos poucos. 💰'
+    keywords: ['estoque', 'comprar atacado', 'fornecedor', 'revender'],
+    pergunta: 'Como comprar de fornecedores?',
+    resposta: 'Para revenda, o ideal é comprar no atacado (como no Brás, 25 de Março, ou sites como Alibaba/Shopee).\n\nDica de ouro: NUNCA compre um estoque grande no começo. Compre poucas unidades, faça fotos bonitas, venda primeiro para depois repor. O dinheiro parado no estoque é o que quebra as lojas.'
   },
   {
-    keywords: ['quanto tempo', 'demora', 'quando vou lucrar', 'retorno', 'payback'],
-    pergunta: 'Tempo para lucrar',
-    resposta: 'Depende do negócio e do seu esforço. Mas em média:\n\n• Serviços digitais (artes, currículo): 1 a 2 meses\n• Alimentação caseira (bolos, doces): 2 a 3 meses\n• Serviços físicos (limpeza, reparos): 3 a 6 meses\n\nO importante é ter constância. Não desanime nos primeiros meses! 💪'
+    keywords: ['contratar', 'funcionário', 'sozinho', 'ajudante'],
+    pergunta: 'Quando contratar um funcionário?',
+    resposta: 'Só contrate quando você já não consegue mais dar conta do trabalho e o seu lucro já paga o salário do funcionário (que custa cerca de 1,7x o salário registrado).\n\nAntes disso, use freelancers ou parceiros para não ter o custo fixo de um funcionário todo mês.'
   },
   {
-    keywords: ['sozinho', 'sem sócio', 'preciso de sócio', 'sócio', 'parceiro'],
-    pergunta: 'Preciso de sócio?',
-    resposta: 'Não! A maioria dos negócios pode ser tocada sozinho no começo.\n\nSócio só é bom quando:\n• Você já tem clientes e precisa dividir tarefas\n• Falta uma habilidade essencial (ex: um técnico e um vendedor)\n\nNo início, menos gente = menos dor de cabeça e mais lucro pra você. Comece solo e cresça com segurança. 🚀'
+    keywords: ['marketing digital', 'anúncio', 'facebook ads', 'google ads', 'impulsionar'],
+    pergunta: 'Devo pagar por anúncios?',
+    resposta: 'Se você está começando e tem pouco dinheiro, não. Foque no marketing orgânico (posts, grupos, WhatsApp).\n\nO tráfego pago (anúncios) só vale a pena se a sua oferta já estiver convertendo com o público orgânico. Se você colocar dinheiro em anúncio sem saber vender, vai apenas perder dinheiro mais rápido.'
   },
   {
-    keywords: ['criar instagram', 'perfil profissional', 'instagram profissional', 'como criar perfil'],
-    pergunta: 'Como criar um Instagram profissional',
-    resposta: 'Passo a passo rápido:\n\n1) Crie uma conta no Instagram\n2) Troque para conta profissional (Configurações > Conta > Profissional)\n3) Escolha a categoria\n4) Foto de perfil com logo ou rosto\n5) Bio clara: O que faz + Como comprar (link do WhatsApp)\n6) 6 primeiros posts\n\nPronto, seu Instagram já está pronto pra vender! 📱'
+    keywords: ['nome', 'marca', 'identidade visual', 'logo', 'instagram'],
+    pergunta: 'Como escolher o nome do negócio?',
+    resposta: 'O nome precisa ser: 1) Fácil de falar, 2) Fácil de lembrar e 3) Fácil de achar no Instagram.\n\nNão precisa de um logo incrível no começo. Comece com o seu próprio nome (ex: "Bolos da Maria") ou algo que explique o que você faz. Você pode criar um design gratuito no Canva ou no Looka e trocar depois quando o negócio crescer.'
   },
   {
-    keywords: ['whatsapp business', 'whatsapp comercial', 'whatsapp'],
-    pergunta: 'WhatsApp Business',
-    resposta: 'O WhatsApp Business é gratuito e ótimo pra vender!\n\nO que configurar:\n• Nome do negócio\n• Foto de perfil\n• Catálogo de produtos\n• Mensagem automática de boas-vindas\n• Respostas rápidas (ex: "preço", "horário")\n\nÉ a sua loja no bolso do cliente! 💬'
+    keywords: ['prejuízo', 'deu errado', 'falir', 'dívida'],
+    pergunta: 'E se eu tiver prejuízo?',
+    resposta: 'Ter prejuízo no início é normal, o importante é entender o porquê. Se foi por falta de vendas, reveja seu marketing. Se foi porque o produto custava mais caro do que o preço de venda, refaça a conta.\n\nNunca esconda uma dívida debaixo do tapete. Converse com os credores, corte gastos desnecessários e pense em formas de gerar caixa rápido (vender com desconto, fazer serviços extras).'
   },
   {
-    keywords: ['fidelizar', 'cliente fiel', 'fidelidade', 'voltar a comprar', 'cliente voltar'],
-    pergunta: 'Como fidelizar clientes',
-    resposta: 'Cliente fiel é ouro! 5 dicas:\n\n1) Entregue mais do que prometeu\n2) Responda rápido e com educação\n3) Peça feedback e melhore\n4) Ofereça descontos em compras recorrentes\n5) Lembre-se do cliente (nome, preferências)\n\nCliente bem atendido volta e ainda indica você pra outros. O boca a boca é o melhor marketing! 🎯'
+    keywords: ['vender para empresas', 'b2b', 'cnpj', 'contrato', 'firma'],
+    pergunta: 'Como vender para empresas?',
+    resposta: 'Empresas (CNPJ) geralmente só compram de quem tem CNPJ (MEI no mínimo).\n\nMonte um "Kit de Apresentação": um PDF com os seus produtos, preços e formas de pagamento. Envie por e-mail (b2b@empresa.com.br) ou entregue em mãos. Seja claro, pontual e sempre emita nota fiscal.'
   },
   {
-    keywords: ['cobrar caro', 'aumentar preço', 'reajustar', 'aumentar valor', 'preço justo'],
-    pergunta: 'Como aumentar meus preços',
-    resposta: 'Se você entrega qualidade, pode (e deve) cobrar mais!\n\nComo aumentar sem perder clientes:\n• Avise com antecedência (30 dias)\n• Mostre o valor do seu trabalho (depoimentos, portfólio)\n• Ofereça um plano de transição (preço antigo por tempo limitado)\n• Aumente só se o mercado permite\n\nCobrar barato demais atrai cliente que não valoriza. 💎'
+    keywords: ['sacoleira', 'vender na rua', 'ambulante', 'feira'],
+    pergunta: 'Posso vender na rua?',
+    resposta: 'Sim, mas você precisa se formalizar (geralmente como MEI ou autônomo) e verificar a prefeitura da sua cidade. Cada cidade tem regras diferentes para o comércio ambulante (licenças, alvarás).\n\nSe for fazer isso, tente parcerias com eventos ou feiras de empreendedores locais para começar. É uma ótima forma de testar o produto e ver a reação do público.'
   },
   {
-    keywords: ['demitir', 'contratar', 'funcionário', 'empregado', 'ajudante'],
-    pergunta: 'Hora de contratar',
-    resposta: 'Hora de contratar é quando:\n\n• Você não consegue mais dar conta sozinho\n• Já tem clientes fixos e receita estável\n• O lucro já cobre o custo do funcionário (cerca de 1,7x o salário)\n\nCuidado: contratar antes da hora pode quebrar o negócio. Prefira freelancers no começo. 👥'
-  },
-  {
-    keywords: ['não consigo vender', 'não estou vendendo', 'vendas baixas', 'não vende'],
-    pergunta: 'Não estou conseguindo vender',
-    resposta: 'Vendas baixas geralmente são sintoma de:\n\n1) Falta de divulgação (você aparece todos os dias?)\n2) Público errado (está falando com quem realmente compra?)\n3) Preço desalinhado\n4) Oferta confusa (as pessoas entendem o que você vende?)\n\nEscolha um ponto e melhore essa semana. Vendas é teste e ajuste constante! 📈'
-  },
-  {
-    keywords: ['concorrente', 'concorrência', 'competição', 'concorrente forte', 'competir'],
-    pergunta: 'E se tiver concorrência?',
-    resposta: 'Concorrência é bom sinal! Significa que existe mercado.\n\nO segredo é se diferenciar:\n• Atendimento mais humano\n• Preço justo com qualidade\n• Especialize em um nicho\n• Crie uma identidade visual única\n\nVocê não precisa ser o melhor do mundo, só o melhor pra um grupo específico. 🎯'
-  },
-  {
-    keywords: ['planejamento', 'planejar', 'meta', 'objetivo', 'organizar', 'onde quero chegar'],
-    pergunta: 'Como planejar meu negócio',
-    resposta: 'Um plano simples em 5 etapas:\n\n1) Onde estou hoje? (faturamento atual)\n2) Onde quero chegar? (meta em 3 meses)\n3) O que preciso fazer pra chegar lá?\n4) Quais obstáculos podem aparecer?\n5) Como vou medir se está funcionando?\n\nEscreva, revise toda semana e ajuste. Planejamento é bússola, não trilho. 🗺️'
-  },
-  {
-    keywords: ['estresse', 'ansiedade', 'desanimado', 'cansaço', 'esgotado', 'burnout', 'desistir'],
-    pergunta: 'Saúde mental do empreendedor',
-    resposta: 'Empreender cansa! É normal sentir ansiedade e desânimo.\n\nO que ajuda:\n• Reserve 1 dia da semana pra descansar\n• Faça atividade física (mesmo 15 min)\n• Converse com outros empreendedores\n• Celebre pequenas vitórias\n• Aceite que não vai dar conta de tudo\n\nVocê não é uma máquina. Cuidar de si é parte do negócio. 💙'
-  },
-  {
-    keywords: ['primeira venda', 'primeira cliente', 'como vender o primeiro', 'primeira vez'],
-    pergunta: 'Primeira venda',
-    resposta: 'A primeira venda é sempre a mais difícil, mas é possível! 🎯\n\nEstratégia:\n1) Faça uma oferta especial pra amigos e família\n2) Peça depoimento em vídeo após entregar\n3) Poste o resultado nas redes sociais\n4) Ofereça um combo com bônus\n\nUma vez que você tiver o primeiro cliente, os próximos ficam mais fáceis. 💪'
+    keywords: ['tempo para lucrar', 'retorno', 'quando vou ganhar dinheiro', 'payback'],
+    pergunta: 'Em quanto tempo verei lucro?',
+    resposta: 'Isso varia muito do negócio. Serviços digitais (artes, currículos) costumam dar retorno em 1 ou 2 meses. Negócios com estoque (roupas, acessórios) ou que precisam de equipamentos caros (maquinário) podem levar de 3 a 6 meses.\n\nNão pense em lucro nos primeiros meses. O foco inicial deve ser **reinvestir** tudo o que ganhar para comprar mais material e divulgar o negócio.'
   }
 ];
 
 // ─── FUNÇÃO DE BUSCA INTELIGENTE (SCORE) ───────────────────
 const getResposta = (texto) => {
-  // Normaliza o texto do usuário: minúsculo, sem acentos, sem pontuação
   const t = texto
     .toLowerCase()
     .normalize('NFD')
@@ -494,7 +458,6 @@ const getResposta = (texto) => {
     let score = 0;
     
     for (const kw of item.keywords) {
-      // Normaliza a palavra-chave também
       const kwNorm = kw
         .toLowerCase()
         .normalize('NFD')
@@ -502,30 +465,24 @@ const getResposta = (texto) => {
         .replace(/[^\w\s]/g, '')
         .trim();
 
-      // Se a frase for EXATAMENTE a palavra-chave, ganha muitos pontos
+      // Se a frase contiver a palavra-chave exata
       if (t === kwNorm) {
         score += 10;
-      } 
-      // Se a palavra-chave estiver contida na frase, ganha pontos
-      else if (t.includes(kwNorm)) {
-        // Palavras maiores valem mais pontos (ex: "microempreendedor" vale mais que "mei")
+      } else if (t.includes(kwNorm)) {
         score += kwNorm.length > 3 ? 3 : 1;
       }
     }
 
-    // Atualiza a melhor resposta se o score for maior
     if (score > maiorScore) {
       maiorScore = score;
       melhorResposta = item.resposta;
     }
   }
 
-  // Se encontrou uma resposta com pontuação mínima, retorna ela
   if (maiorScore > 0) {
     return melhorResposta;
   }
 
-  // Resposta padrão se não achar nada
   return 'Ainda não tenho a resposta para isso, mas recomendo dar uma olhada no nosso **Guia do Empreendedor**, lá tem vários artigos que podem te ajudar!\n\nSe a dúvida persistir, tente reformular com palavras mais simples (ex: "MEI", "precificar", "nota fiscal").';
 };
 

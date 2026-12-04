@@ -125,9 +125,9 @@ const Backdrop = styled.div`
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65); /* Mais escuro para focar no menu */
+    background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(3px);
-    z-index: 9998; /* Fica acima de tudo, menos do dropdown */
+    z-index: 9998;
     animation: ${fadeInBackdrop} 0.25s ease-out;
   }
 `;
@@ -163,15 +163,14 @@ const Dropdown = styled.div`
     right: 0;
     top: auto;
     width: 100%;
-    max-height: 85vh;
+    max-height: 75vh; /* Ocupa 75% da tela, deixando espaço para clicar no topo e fechar */
     border-radius: 24px 24px 0 0;
     border: none;
     border-top: 1px solid rgba(74, 140, 247, 0.4);
     box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
     animation: ${slideUpMobile} 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.075);
-    z-index: 9999; /* ACIMA DO BACKDROP E DA BOTTOM NAV */
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0)); 
-    /* O padding extra garante que o conteúdo não fique atrás do BottomNav */
+    z-index: 9999;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0)); /* Respiro para o iPhone */
 
     /* Alça de arrastar */
     &::before {
@@ -199,7 +198,7 @@ const DropdownHeader = styled.div`
   position: sticky;
   top: 0;
   background: #0d1b3e;
-  z-index: 1;
+  z-index: 2;
 
   @media (max-width: 768px) {
     padding: 28px 20px 14px;
@@ -247,6 +246,7 @@ const MarkAllButton = styled.button`
   }
 `;
 
+// ⭐ Botão de fechar (agora visível no mobile)
 const CloseButton = styled.button`
   display: none;
 
@@ -254,25 +254,22 @@ const CloseButton = styled.button`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: #a8b8d8;
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
-
-    svg {
-      width: 14px;
-      height: 14px;
-      stroke-width: 2.5;
-    }
+    margin-left: auto;
+    font-size: 1.2rem;
+    transition: all 0.2s;
 
     &:active {
       transform: scale(0.92);
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.2);
       color: #f87171;
     }
   }
@@ -289,7 +286,7 @@ const GroupLabel = styled.div`
   position: sticky;
   top: 61px;
   backdrop-filter: blur(6px);
-  z-index: 0;
+  z-index: 1;
 
   @media (max-width: 768px) {
     padding: 12px 20px 6px;
@@ -678,6 +675,7 @@ const Notifications = () => {
                     Marcar todas
                   </MarkAllButton>
                 )}
+                {/* Botão X agora aparece no mobile */}
                 <CloseButton onClick={handleClose} aria-label="Fechar">
                   <XIcon />
                 </CloseButton>
