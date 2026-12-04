@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
-import { authService } from '../services/firebase';
+import { authService, auth } from '../services/firebase';
 
 const fadeInUp = keyframes`
   from { opacity: 0; transform: translateY(20px); }
@@ -17,6 +18,7 @@ const Container = styled.div`
 `;
 
 const Card = styled.div`
+  position: relative; /* Necessário para posicionar o X */
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(74, 140, 247, 0.2);
@@ -27,6 +29,41 @@ const Card = styled.div`
   text-align: center;
   animation: ${fadeInUp} 0.5s ease-out;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+`;
+
+// 🆕 Botão de fechar (X)
+const CloseButton = styled.button`
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a8b8d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+  }
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 `;
 
 const Icon = styled.div`
@@ -97,6 +134,24 @@ const Button = styled.button`
   }
 `;
 
+// 🆕 Link para sair / voltar ao login
+const LogoutLink = styled.button`
+  background: transparent;
+  border: none;
+  color: #7a8a9e;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 24px;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #fff;
+  }
+`;
+
 const ErrorMessage = styled.div`
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
@@ -119,7 +174,15 @@ const SuccessMessage = styled.div`
   text-align: center;
 `;
 
+const XIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
 const EmailVerification = ({ user, onVerified }) => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [resendStatus, setResendStatus] = useState({ text: '', type: '' });
 
@@ -148,7 +211,6 @@ const EmailVerification = ({ user, onVerified }) => {
     setLoading(true);
     setResendStatus({ text: '', type: '' });
 
-    // 🛠️ CORREÇÃO: Chama a função do firebase.js em vez de user.reload()
     const result = await authService.checkEmailVerified();
 
     setLoading(false);
@@ -163,9 +225,20 @@ const EmailVerification = ({ user, onVerified }) => {
     }
   };
 
+  // 🆕 Função para sair da conta
+  const handleLogout = async () => {
+    await authService.logout();
+    navigate('/login');
+  };
+
   return (
     <Container>
       <Card>
+        {/* Botão X para fechar/sair */}
+        <CloseButton onClick={handleLogout} title="Sair e voltar ao login">
+          <XIcon />
+        </CloseButton>
+
         <Icon>📧</Icon>
         <Title>Verifique seu e-mail</Title>
         
@@ -201,6 +274,11 @@ const EmailVerification = ({ user, onVerified }) => {
         >
           {loading ? 'Enviando...' : '📨 Reenviar e-mail'}
         </Button>
+
+        {/* Link extra para sair no final da tela */}
+        <LogoutLink onClick={handleLogout}>
+          Sair e voltar ao login
+        </LogoutLink>
       </Card>
     </Container>
   );
