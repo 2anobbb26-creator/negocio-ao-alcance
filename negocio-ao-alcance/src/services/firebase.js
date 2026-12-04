@@ -6,7 +6,8 @@ import {
   signOut, 
   onAuthStateChanged,
   sendPasswordResetEmail,
-  updateProfile
+  updateProfile,
+  sendEmailVerification // <-- ADICIONADO AQUI
 } from 'firebase/auth';
 import { 
   getFirestore, 
@@ -19,7 +20,7 @@ import {
 } from 'firebase/firestore';
 
 // ─── CONFIGURAÇÃO DO FIREBASE ──────────────────────────────
-// ⚠️ COLOQUE SUAS CHAVES REAIS AQUI
+// ⚠️ COLOQUE SUAS CHAVES REAIS AQUI (ou use variáveis de ambiente)
 const firebaseConfig = {
   apiKey: "AIzaSyDWPINcbRAUWxL2j6cbTYxof66qOhHl38w",
   authDomain: "negocio-ao-alcance.firebaseapp.com",
@@ -62,6 +63,10 @@ export const authService = {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(userCredential.user, { displayName: name });
+      
+      // Envia o e-mail de verificação imediatamente após o cadastro
+      await sendEmailVerification(userCredential.user);
+
       await setDoc(doc(db, "users", userCredential.user.uid), {
         name,
         email,
@@ -109,7 +114,22 @@ export const authService = {
     }
   },
 
-  // 6. Adicionar Favorito
+  // 6. Reenviar E-mail de Verificação (NOVA FUNÇÃO)
+  resendVerificationEmail: async () => {
+    try {
+      const user = auth.currentUser;
+      if (user) {
+        await sendEmailVerification(user);
+        return { success: true };
+      }
+      return { success: false, error: "Nenhum usuário logado." };
+    } catch (error) {
+      console.error("Erro ao reenviar e-mail:", error);
+      return { success: false, error: "Aguarde alguns minutos antes de tentar novamente." };
+    }
+  },
+
+  // 7. Adicionar Favorito
   addFavorite: async (uid, businessId) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -123,7 +143,7 @@ export const authService = {
     }
   },
 
-  // 7. Remover Favorito
+  // 8. Remover Favorito
   removeFavorite: async (uid, businessId) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -137,7 +157,7 @@ export const authService = {
     }
   },
 
-  // 8. Buscar dados do usuário
+  // 9. Buscar dados do usuário
   getUserData: async (uid) => {
     try {
       const userRef = doc(db, "users", uid);
@@ -153,7 +173,7 @@ export const authService = {
     }
   },
 
-  // 9. Buscar Apenas Favoritos (Adicionada para corrigir o erro)
+  // 10. Buscar Apenas Favoritos
   getFavorites: async (uid) => {
     try {
       const userRef = doc(db, "users", uid);
