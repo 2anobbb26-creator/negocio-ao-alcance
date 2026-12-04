@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 import { authService } from '../services/firebase';
 
@@ -121,7 +120,6 @@ const SuccessMessage = styled.div`
 `;
 
 const EmailVerification = ({ user, onVerified }) => {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [resendStatus, setResendStatus] = useState({ text: '', type: '' });
 
@@ -148,19 +146,21 @@ const EmailVerification = ({ user, onVerified }) => {
 
   const handleCheckVerification = async () => {
     setLoading(true);
-    // Força o Firebase a atualizar o status do usuário
-    if (user) {
-      await user.reload();
-      if (user.emailVerified) {
-        onVerified();
-      } else {
-        setResendStatus({ 
-          text: 'E-mail ainda não verificado. Verifique sua caixa de entrada.', 
-          type: 'error' 
-        });
-      }
-    }
+    setResendStatus({ text: '', type: '' });
+
+    // 🛠️ CORREÇÃO: Chama a função do firebase.js em vez de user.reload()
+    const result = await authService.checkEmailVerified();
+
     setLoading(false);
+
+    if (result.success && result.verified) {
+      onVerified();
+    } else {
+      setResendStatus({ 
+        text: 'E-mail ainda não verificado. Verifique sua caixa de entrada e o spam.', 
+        type: 'error' 
+      });
+    }
   };
 
   return (
