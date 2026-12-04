@@ -55,7 +55,8 @@ const Logo = styled(Link)`
   filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.3));
 
   @media (max-width: 1100px) { font-size: 1.2rem; }
-  @media (max-width: 768px) { font-size: 1.15rem; }
+  @media (max-width: 768px) { font-size: 1.1rem; }
+  @media (max-width: 360px) { font-size: 0.95rem; }
 `;
 
 // ─── MENU CENTRAL ──────────────────────────────────────────
@@ -68,7 +69,7 @@ const NavLinks = styled.div`
   transform: translateX(-50%);
 
   @media (max-width: 1024px) {
-    display: none;
+    display: none; /* Esconde o menu central em telas menores */
   }
 `;
 
@@ -133,7 +134,7 @@ const DotsButton = styled.button`
 const DropdownMenu = styled.div`
   position: absolute;
   top: calc(100% + 12px);
-  right: 0;
+  right: 0; /* Sempre alinhado à direita */
   background: rgba(15, 23, 50, 0.98);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(126, 184, 255, 0.2);
@@ -172,6 +173,8 @@ const UserArea = styled.div`
   display: flex;
   align-items: center;
   gap: 16px;
+
+  @media (max-width: 768px) { display: none; }
 `;
 
 const Divider = styled.div`
@@ -190,8 +193,6 @@ const UserInfo = styled.div`
   border: 1px solid rgba(74, 140, 247, 0.2);
   border-radius: 100px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-
-  @media (max-width: 768px) { display: none; }
 `;
 
 const UserName = styled.span`
@@ -309,6 +310,7 @@ const BottomNavItem = styled(Link)`
   text-transform: uppercase;
   transition: all 0.2s;
   position: relative;
+  -webkit-tap-highlight-color: transparent; /* Melhora o toque no mobile */
 
   svg {
     width: 22px;

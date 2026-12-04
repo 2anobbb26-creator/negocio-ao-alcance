@@ -151,7 +151,6 @@ const Header = styled.header`
     padding: 40px 24px;
     margin-bottom: 32px;
     border-radius: 24px;
-
     &::before { border-radius: 24px; }
   }
 
@@ -159,7 +158,6 @@ const Header = styled.header`
     padding: 32px 18px;
     margin-bottom: 24px;
     border-radius: 20px;
-
     &::before { border-radius: 20px; }
   }
 
@@ -175,6 +173,7 @@ const Title = styled.h1`
   text-align: center;
   letter-spacing: -0.5px;
   font-weight: 900;
+  line-height: 1.1;
   position: relative;
   z-index: 1;
   background: linear-gradient(135deg,
@@ -191,11 +190,7 @@ const Title = styled.h1`
   background-clip: text;
 
   @media (max-width: 768px) { font-size: 3rem; }
-  @media (max-width: 480px) {
-    font-size: 2.2rem;
-    letter-spacing: -0.5px;
-    margin-bottom: 14px;
-  }
+  @media (max-width: 480px) { font-size: 2.2rem; margin-bottom: 14px; }
   @media (max-width: 360px) { font-size: 1.85rem; }
 `;
 
@@ -283,10 +278,7 @@ const SearchIcon = styled.div`
   z-index: 1;
   transition: color 0.25s ease;
 
-  svg {
-    width: 20px;
-    height: 20px;
-  }
+  svg { width: 20px; height: 20px; }
 `;
 
 const SearchInput = styled.input`
@@ -294,7 +286,6 @@ const SearchInput = styled.input`
   padding: 18px 52px 18px 54px;
   background: rgba(10, 21, 48, 0.6);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1.5px solid rgba(74, 140, 247, 0.2);
   border-radius: 16px;
   color: #e8eef7;
@@ -304,26 +295,15 @@ const SearchInput = styled.input`
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
 
-  &::placeholder {
-    color: #556677;
-    font-weight: 400;
-  }
+  &::placeholder { color: #556677; font-weight: 400; }
 
-  &:hover {
-    border-color: rgba(74, 140, 247, 0.35);
-    background: rgba(10, 21, 48, 0.7);
-  }
+  &:hover { border-color: rgba(74, 140, 247, 0.35); background: rgba(10, 21, 48, 0.7); }
 
   &:focus {
     border-color: rgba(74, 140, 247, 0.65);
     background: rgba(10, 21, 48, 0.85);
-    box-shadow:
-      0 0 0 4px rgba(74, 140, 247, 0.12),
-      0 8px 32px rgba(74, 140, 247, 0.15);
-
-    & + ${SearchIcon} {
-      color: #a8ccff;
-    }
+    box-shadow: 0 0 0 4px rgba(74, 140, 247, 0.12), 0 8px 32px rgba(74, 140, 247, 0.15);
+    & + ${SearchIcon} { color: #a8ccff; }
   }
 
   @media (max-width: 480px) {
@@ -352,11 +332,7 @@ const ClearButton = styled.button`
   padding: 0;
   z-index: 1;
 
-  svg {
-    width: 16px;
-    height: 16px;
-    stroke-width: 2.5;
-  }
+  svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
   &:hover {
     background: rgba(239, 68, 68, 0.2);
@@ -365,9 +341,7 @@ const ClearButton = styled.button`
     transform: translateY(-50%) scale(1.1);
   }
 
-  &:active {
-    transform: translateY(-50%) scale(0.95);
-  }
+  &:active { transform: translateY(-50%) scale(0.95); }
 `;
 
 const SearchButton = styled.button`
@@ -386,27 +360,18 @@ const SearchButton = styled.button`
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow:
-    0 4px 20px rgba(37, 99, 235, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
-  svg {
-    width: 18px;
-    height: 18px;
-  }
+  svg { width: 18px; height: 18px; }
 
   &:hover {
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
     transform: translateY(-2px);
     border-color: rgba(74, 140, 247, 0.7);
-    box-shadow:
-      0 8px 32px rgba(37, 99, 235, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   }
 
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
+  &:active { transform: translateY(0) scale(0.98); }
 
   @media (max-width: 640px) {
     padding: 16px 24px;
@@ -434,10 +399,7 @@ const QuickSuggestions = styled.div`
   z-index: 2;
   align-items: center;
 
-  @media (max-width: 480px) {
-    margin-bottom: 24px;
-    gap: 6px;
-  }
+  @media (max-width: 480px) { margin-bottom: 24px; gap: 6px; }
 `;
 
 const SuggestionsLabel = styled.span`
@@ -448,11 +410,7 @@ const SuggestionsLabel = styled.span`
   text-transform: uppercase;
   margin-right: 4px;
 
-  @media (max-width: 480px) {
-    font-size: 0.7rem;
-    width: 100%;
-    margin-bottom: 4px;
-  }
+  @media (max-width: 480px) { font-size: 0.7rem; width: 100%; margin-bottom: 4px; }
 `;
 
 const SuggestionChip = styled.button`
@@ -466,6 +424,7 @@ const SuggestionChip = styled.button`
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background: rgba(74, 140, 247, 0.18);
@@ -475,14 +434,9 @@ const SuggestionChip = styled.button`
     box-shadow: 0 4px 12px rgba(74, 140, 247, 0.2);
   }
 
-  &:active {
-    transform: translateY(0) scale(0.97);
-  }
+  &:active { transform: translateY(0) scale(0.97); }
 
-  @media (max-width: 480px) {
-    padding: 6px 12px;
-    font-size: 0.75rem;
-  }
+  @media (max-width: 480px) { padding: 6px 12px; font-size: 0.75rem; }
 `;
 
 // 🎯 FILTROS DE CATEGORIA
@@ -505,14 +459,10 @@ const FilterContainer = styled.div`
     margin-bottom: 4px;
     -webkit-overflow-scrolling: touch;
 
-    &::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: rgba(74, 140, 247, 0.3);
-      border-radius: 2px;
-    }
+    /* Esconde a barra de rolagem para ficar elegante */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
   }
 `;
 
@@ -535,29 +485,19 @@ const FilterChip = styled.button`
   display: flex;
   align-items: center;
   gap: 6px;
-  box-shadow: ${p => p.$active
-    ? '0 6px 20px rgba(37, 99, 235, 0.4)'
-    : 'none'};
+  box-shadow: ${p => p.$active ? '0 6px 20px rgba(37, 99, 235, 0.4)' : 'none'};
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
-    background: ${p => p.$active
-      ? 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)'
-      : 'rgba(74, 140, 247, 0.12)'};
-    border-color: ${p => p.$active
-      ? 'rgba(74, 140, 247, 0.8)'
-      : 'rgba(74, 140, 247, 0.3)'};
+    background: ${p => p.$active ? 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)' : 'rgba(74, 140, 247, 0.12)'};
+    border-color: ${p => p.$active ? 'rgba(74, 140, 247, 0.8)' : 'rgba(74, 140, 247, 0.3)'};
     color: #fff;
     transform: translateY(-2px);
   }
 
-  &:active {
-    transform: translateY(0) scale(0.97);
-  }
+  &:active { transform: translateY(0) scale(0.97); }
 
-  @media (max-width: 480px) {
-    padding: 8px 16px;
-    font-size: 0.78rem;
-  }
+  @media (max-width: 480px) { padding: 8px 16px; font-size: 0.78rem; }
 `;
 
 // 📋 RESULTS HEADER
@@ -571,18 +511,8 @@ const ResultsHeader = styled.div`
   gap: 16px;
   animation: ${slideInLeft} 0.6s ease-out;
 
-  @media (max-width: 768px) {
-    margin-top: 28px;
-    gap: 12px;
-    padding: 0;
-  }
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 22px;
-    gap: 10px;
-  }
+  @media (max-width: 768px) { margin-top: 28px; gap: 12px; padding: 0; }
+  @media (max-width: 480px) { flex-direction: column; align-items: flex-start; margin-top: 22px; gap: 10px; }
 `;
 
 const ResultsTitle = styled.h2`
@@ -604,10 +534,7 @@ const ResultsTitle = styled.h2`
   }
 
   @media (max-width: 768px) { font-size: 1.3rem; }
-  @media (max-width: 480px) {
-    font-size: 1.1rem;
-    gap: 6px;
-  }
+  @media (max-width: 480px) { font-size: 1.1rem; gap: 6px; }
   @media (max-width: 360px) { font-size: 1rem; }
 `;
 
@@ -623,20 +550,10 @@ const ResultsCount = styled.p`
   margin: 0;
   white-space: nowrap;
 
-  span {
-    color: #7eb8ff;
-    font-weight: 800;
-  }
+  span { color: #7eb8ff; font-weight: 800; }
 
-  @media (max-width: 480px) {
-    font-size: 0.78rem;
-    padding: 6px 14px;
-  }
-
-  @media (max-width: 360px) {
-    font-size: 0.72rem;
-    padding: 5px 12px;
-  }
+  @media (max-width: 480px) { font-size: 0.78rem; padding: 6px 14px; }
+  @media (max-width: 360px) { font-size: 0.72rem; padding: 5px 12px; }
 `;
 
 // 📦 RESULTS CONTAINER
@@ -646,21 +563,9 @@ const ResultsContainer = styled.div`
   gap: 24px;
   margin-top: 28px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    margin-top: 22px;
-  }
-
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 18px;
-  }
-
-  @media (max-width: 360px) {
-    gap: 14px;
-  }
+  @media (max-width: 768px) { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 22px; }
+  @media (max-width: 480px) { grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+  @media (max-width: 360px) { gap: 14px; }
 `;
 
 // 🚫 NO RESULTS
@@ -674,20 +579,8 @@ const NoResults = styled.div`
   border: 1px solid rgba(255, 255, 255, 0.08);
   animation: ${fadeIn} 0.6s ease-out;
 
-  h3 {
-    color: #fff;
-    font-size: 1.7rem;
-    margin-bottom: 14px;
-    font-weight: 700;
-  }
-
-  p {
-    color: #8899aa;
-    max-width: 450px;
-    margin: 0 auto 12px;
-    font-size: 0.98rem;
-    line-height: 1.6;
-  }
+  h3 { color: #fff; font-size: 1.7rem; margin-bottom: 14px; font-weight: 700; }
+  p { color: #8899aa; max-width: 450px; margin: 0 auto 12px; font-size: 0.98rem; line-height: 1.6; }
 
   @media (max-width: 768px) {
     padding: 60px 28px;
@@ -728,9 +621,7 @@ const ClearFiltersBtn = styled.button`
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
   }
 
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
+  &:active { transform: translateY(0) scale(0.98); }
 `;
 
 // ─── ÍCONES SVG ────────────────────────────────────────────
@@ -759,31 +650,19 @@ const Home = ({ user }) => {
   const filteredResults = useMemo(() => {
     let results = businessData;
 
-    // 1) Filtro por categoria
     if (selectedCategory !== 'Todos') {
       results = results.filter(item => item.category === selectedCategory);
     }
 
-    // 2) Filtro por texto (nome, categoria, descrição ou valor)
     if (appliedSearch.trim()) {
       const term = appliedSearch.toLowerCase().trim();
       const termAsNumber = parseFloat(term.replace(/[^\d.,]/g, '').replace(',', '.'));
 
       results = results.filter(item => {
-        // Busca por nome
         const matchName = item.name.toLowerCase().includes(term);
-
-        // Busca por categoria
         const matchCategory = item.category.toLowerCase().includes(term);
-
-        // Busca por descrição
         const matchDescription = item.description?.toLowerCase().includes(term);
-
-        // ⭐ Busca por valor exato: só mostra negócios cujo minInvestment seja IGUAL ao valor buscado
-        // Ex: buscar "200" → só negócios com minInvestment === 200
-        const matchValue = !isNaN(termAsNumber)
-          ? item.minInvestment === termAsNumber
-          : false;
+        const matchValue = !isNaN(termAsNumber) ? item.minInvestment === termAsNumber : false;
 
         return matchName || matchCategory || matchDescription || matchValue;
       });
@@ -794,15 +673,11 @@ const Home = ({ user }) => {
 
   const handleSearch = () => {
     setAppliedSearch(searchTerm);
-    if (searchTerm.trim()) {
-      showToast(`🔍 Buscando por "${searchTerm}"`, 'info', 1500);
-    }
+    if (searchTerm.trim()) showToast(`🔍 Buscando por "${searchTerm}"`, 'info', 1500);
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
+    if (e.key === 'Enter') handleSearch();
   };
 
   const handleClear = () => {
@@ -812,18 +687,13 @@ const Home = ({ user }) => {
     showToast('🧹 Busca limpa', 'info', 1500);
   };
 
-  const handleCategoryChange = (category) => {
-    setSelectedCategory(category);
-  };
-
+  const handleCategoryChange = (category) => setSelectedCategory(category);
   const handleSuggestionClick = (term) => {
     setSearchTerm(term);
     setAppliedSearch(term);
   };
 
   const hasFilters = appliedSearch.trim() !== '' || selectedCategory !== 'Todos';
-
-  // Sugestões rápidas
   const suggestions = ['Estética', 'Edição de vídeo', 'Artesanato', 'Fotografia', '200'];
 
   return (
@@ -831,7 +701,6 @@ const Home = ({ user }) => {
       <Helmet>
         <title>Negócio ao Alcance | Descubra oportunidades de negócio</title>
         <meta name="description" content="Descubra oportunidades de negócio que cabem no seu bolso! Explore serviços, calcule faturamento e encontre o negócio ideal para você." />
-
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Negócio ao Alcance | Descubra oportunidades" />
         <meta property="og:description" content="Descubra oportunidades de negócio que cabem no seu bolso!" />
@@ -840,7 +709,6 @@ const Home = ({ user }) => {
         <meta property="og:image:height" content="630" />
         <meta property="og:url" content={window.location.origin} />
         <meta property="og:site_name" content="Negócio ao Alcance" />
-
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Negócio ao Alcance" />
         <meta name="twitter:description" content="Descubra oportunidades de negócio que cabem no seu bolso!" />
@@ -855,12 +723,9 @@ const Home = ({ user }) => {
           <Subtitle>Descubra oportunidades que cabem no seu bolso!</Subtitle>
         </Header>
 
-        {/* 🔍 BARRA DE BUSCA */}
         <SearchContainer>
           <SearchInputWrapper>
-            <SearchIcon>
-              <SearchIconSVG />
-            </SearchIcon>
+            <SearchIcon><SearchIconSVG /></SearchIcon>
             <SearchInput
               type="text"
               value={searchTerm}
@@ -871,10 +736,7 @@ const Home = ({ user }) => {
             />
             {searchTerm && (
               <ClearButton
-                onClick={() => {
-                  setSearchTerm('');
-                  setAppliedSearch('');
-                }}
+                onClick={() => { setSearchTerm(''); setAppliedSearch(''); }}
                 title="Limpar busca"
                 aria-label="Limpar busca"
               >
@@ -889,7 +751,6 @@ const Home = ({ user }) => {
           </SearchButton>
         </SearchContainer>
 
-        {/* 💡 SUGESTÕES RÁPIDAS */}
         <QuickSuggestions>
           <SuggestionsLabel>💡 Tente:</SuggestionsLabel>
           {suggestions.map(s => (
@@ -899,7 +760,6 @@ const Home = ({ user }) => {
           ))}
         </QuickSuggestions>
 
-        {/* 🏷️ FILTROS DE CATEGORIA */}
         <FilterContainer>
           {categories.map(cat => (
             <FilterChip
@@ -913,17 +773,10 @@ const Home = ({ user }) => {
           ))}
         </FilterContainer>
 
-        {/* 📊 RESULTS */}
         <ResultsHeader>
           <ResultsTitle>
-            {hasFilters ? (
-              <>📊 Resultados da busca</>
-            ) : (
-              <>✨ Todos os serviços disponíveis</>
-            )}
-            {selectedCategory !== 'Todos' && (
-              <span> • {selectedCategory}</span>
-            )}
+            {hasFilters ? <>📊 Resultados da busca</> : <>✨ Todos os serviços disponíveis</>}
+            {selectedCategory !== 'Todos' && <span> • {selectedCategory}</span>}
           </ResultsTitle>
           <ResultsCount>
             <span>{filteredResults.length}</span>{' '}

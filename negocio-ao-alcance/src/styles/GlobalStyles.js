@@ -41,3 +41,12 @@ export const GlobalStyle = createGlobalStyle`
     background: linear-gradient(180deg, #1e40af, #3b82f6);
   }
 `;
+const firebaseConfig = {
+  apiKey: "AIzaSyDWPINcbRAUWxL2j6cbTYxof66qOhHl38w",
+  authDomain: "negocio-ao-alcance.firebaseapp.com",
+  projectId: "negocio-ao-alcance",
+  storageBucket: "negocio-ao-alcance.firebasestorage.app",
+  messagingSenderId: "925789845874",
+  appId: "1:925789845874:web:e5aba521e7d6fef17405eb",
+  measurementId: "G-63GCF5Z85F"
+};
