@@ -21,6 +21,7 @@ const slideInItem = keyframes`
   to { opacity: 1; transform: translateX(0); }
 `;
 
+// ⭐ Animação de subida do painel mobile
 const slideUpMobile = keyframes`
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
@@ -117,7 +118,7 @@ const Badge = styled.span`
   }
 `;
 
-// ⭐ Backdrop escuro (só mobile) - Z-INDEX ALTO
+// ⭐ Backdrop escuro (só mobile)
 const Backdrop = styled.div`
   display: none;
 
@@ -125,10 +126,10 @@ const Backdrop = styled.div`
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(3px);
-    z-index: 9998;
-    animation: ${fadeInBackdrop} 0.25s ease-out;
+    background: rgba(0, 0, 0, 0.75); /* Mais escuro para focar no painel */
+    backdrop-filter: blur(4px);
+    z-index: 9000;
+    animation: ${fadeInBackdrop} 0.3s ease-out;
   }
 `;
 
@@ -163,14 +164,18 @@ const Dropdown = styled.div`
     right: 0;
     top: auto;
     width: 100%;
-    max-height: 75vh; /* Ocupa 75% da tela, deixando espaço para clicar no topo e fechar */
+    
+    /* 🛠️ AQUI ESTÁ O SEGREDO: 80% DA ALTURA DA TELA */
+    max-height: 80vh; 
+    min-height: 50vh;
+    
     border-radius: 24px 24px 0 0;
     border: none;
     border-top: 1px solid rgba(74, 140, 247, 0.4);
     box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
     animation: ${slideUpMobile} 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.075);
-    z-index: 9999;
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0)); /* Respiro para o iPhone */
+    z-index: 9001; /* Acima do Backdrop */
+    padding-bottom: env(safe-area-inset-bottom, 0); /* Respiro para o iPhone */
 
     /* Alça de arrastar */
     &::before {
@@ -201,7 +206,7 @@ const DropdownHeader = styled.div`
   z-index: 2;
 
   @media (max-width: 768px) {
-    padding: 28px 20px 14px;
+    padding: 28px 20px 14px; /* Espaço no topo para a alça */
     flex-wrap: wrap;
   }
 `;
@@ -246,7 +251,7 @@ const MarkAllButton = styled.button`
   }
 `;
 
-// ⭐ Botão de fechar (agora visível no mobile)
+// ⭐ Botão de fechar visível
 const CloseButton = styled.button`
   display: none;
 
@@ -264,8 +269,12 @@ const CloseButton = styled.button`
     padding: 0;
     flex-shrink: 0;
     margin-left: auto;
-    font-size: 1.2rem;
-    transition: all 0.2s;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.5;
+    }
 
     &:active {
       transform: scale(0.92);
@@ -675,7 +684,6 @@ const Notifications = () => {
                     Marcar todas
                   </MarkAllButton>
                 )}
-                {/* Botão X agora aparece no mobile */}
                 <CloseButton onClick={handleClose} aria-label="Fechar">
                   <XIcon />
                 </CloseButton>
