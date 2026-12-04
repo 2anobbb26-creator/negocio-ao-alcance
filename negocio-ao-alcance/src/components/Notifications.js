@@ -21,7 +21,6 @@ const slideInItem = keyframes`
   to { opacity: 1; transform: translateX(0); }
 `;
 
-// ⭐ animação do painel mobile subindo de baixo
 const slideUpMobile = keyframes`
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
@@ -64,9 +63,7 @@ const BellButton = styled.button`
     transform: translateY(-2px);
   }
 
-  &:active {
-    transform: scale(0.95);
-  }
+  &:active { transform: scale(0.95); }
 
   @media (max-width: 768px) {
     width: 100%;
@@ -120,7 +117,7 @@ const Badge = styled.span`
   }
 `;
 
-// ⭐ Backdrop escuro (só mobile)
+// ⭐ Backdrop escuro (só mobile) - Z-INDEX ALTO
 const Backdrop = styled.div`
   display: none;
 
@@ -128,9 +125,9 @@ const Backdrop = styled.div`
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(2px);
-    z-index: 2000;
+    background: rgba(0, 0, 0, 0.65); /* Mais escuro para focar no menu */
+    backdrop-filter: blur(3px);
+    z-index: 9998; /* Fica acima de tudo, menos do dropdown */
     animation: ${fadeInBackdrop} 0.25s ease-out;
   }
 `;
@@ -172,8 +169,9 @@ const Dropdown = styled.div`
     border-top: 1px solid rgba(74, 140, 247, 0.4);
     box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
     animation: ${slideUpMobile} 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.075);
-    z-index: 2001;
-    padding-bottom: env(safe-area-inset-bottom, 0);
+    z-index: 9999; /* ACIMA DO BACKDROP E DA BOTTOM NAV */
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0)); 
+    /* O padding extra garante que o conteúdo não fique atrás do BottomNav */
 
     /* Alça de arrastar */
     &::before {
@@ -204,7 +202,7 @@ const DropdownHeader = styled.div`
   z-index: 1;
 
   @media (max-width: 768px) {
-    padding: 28px 20px 14px; /* mais espaço no topo por causa da alça */
+    padding: 28px 20px 14px;
     flex-wrap: wrap;
   }
 `;
@@ -249,7 +247,6 @@ const MarkAllButton = styled.button`
   }
 `;
 
-// ⭐ Botão de fechar no mobile
 const CloseButton = styled.button`
   display: none;
 
@@ -281,7 +278,6 @@ const CloseButton = styled.button`
   }
 `;
 
-// ─── GRUPO POR DIA ─────────────────────────────────────────
 const GroupLabel = styled.div`
   padding: 12px 22px 6px;
   font-size: 0.65rem;
@@ -302,7 +298,6 @@ const GroupLabel = styled.div`
   }
 `;
 
-// ─── ITEM ──────────────────────────────────────────────────
 const NotificationItem = styled.div`
   padding: 14px 22px;
   border-bottom: 1px solid rgba(74, 140, 247, 0.08);
@@ -326,23 +321,18 @@ const NotificationItem = styled.div`
     transform: translateX(2px);
   }
 
-  &:last-child {
-    border-bottom: none;
-  }
+  &:last-child { border-bottom: none; }
 
   @media (max-width: 768px) {
     padding: 16px 20px;
     gap: 14px;
 
-    /* Torna clicável de forma clara no touch */
     &:active {
       background: rgba(74, 140, 247, 0.15);
       transform: scale(0.99);
     }
 
-    &:hover {
-      transform: none; /* sem translate no mobile */
-    }
+    &:hover { transform: none; }
   }
 `;
 
@@ -437,7 +427,6 @@ const UnreadDot = styled.span`
   }
 `;
 
-// ─── EMPTY STATE ───────────────────────────────────────────
 const Empty = styled.div`
   padding: 52px 32px 44px;
   text-align: center;
@@ -553,7 +542,6 @@ const formatTime = (timestamp) => {
   return date.toLocaleDateString('pt-BR');
 };
 
-// ⭐ Detecta se é mobile
 const isMobile = () => {
   if (typeof window === 'undefined') return false;
   return window.innerWidth <= 768;
@@ -570,12 +558,9 @@ const Notifications = () => {
     loadNotifications();
   }, []);
 
-  // ─── Fecha ao clicar fora (só desktop) ──────────────────
   useEffect(() => {
     const handleClickOutside = (event) => {
-      // No mobile o dropdown é um bottom sheet com backdrop, não precisa detectar click fora
       if (isMobile()) return;
-
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
       }
@@ -585,7 +570,6 @@ const Notifications = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // ─── Bloqueia scroll do body quando o sheet tá aberto (mobile) ──
   useEffect(() => {
     if (!isMobile()) return;
 
@@ -600,7 +584,6 @@ const Notifications = () => {
     };
   }, [isOpen]);
 
-  // ─── ⭐ MARCA COMO LIDA AO ABRIR ────────────────────────
   useEffect(() => {
     if (isOpen && notifications.some(n => !n.read)) {
       const timer = setTimeout(() => {
@@ -660,7 +643,6 @@ const Notifications = () => {
     setIsOpen(false);
   };
 
-  // ─── Agrupa por dia ─────────────────────────────────────
   const groupedNotifications = notifications.reduce((acc, notif) => {
     const group = getDayGroup(notif.createdAt);
     if (!acc[group]) acc[group] = [];
@@ -682,9 +664,7 @@ const Notifications = () => {
 
       {isOpen && (
         <>
-          {/* Backdrop (só aparece no mobile) */}
           <Backdrop onClick={handleClose} />
-
           <Dropdown>
             <DropdownHeader>
               <DropdownTitle>
