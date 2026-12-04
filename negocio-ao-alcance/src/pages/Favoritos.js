@@ -125,21 +125,13 @@ const Title = styled.h1`
   @media (max-width: 768px) {
     font-size: 2.2rem;
     gap: 12px;
-
-    svg {
-      width: 32px;
-      height: 32px;
-    }
+    svg { width: 32px; height: 32px; }
   }
 
   @media (max-width: 480px) {
     font-size: 1.7rem;
     gap: 10px;
-
-    svg {
-      width: 26px;
-      height: 26px;
-    }
+    svg { width: 26px; height: 26px; }
   }
 `;
 
@@ -152,9 +144,7 @@ const Subtitle = styled.p`
   max-width: 520px;
   line-height: 1.5;
 
-  @media (max-width: 480px) {
-    font-size: 0.95rem;
-  }
+  @media (max-width: 480px) { font-size: 0.95rem; }
 `;
 
 const CounterBadge = styled.div`
@@ -177,7 +167,6 @@ const CounterBadge = styled.div`
     transform: none;
     margin-top: 20px;
   }
-
   @media (max-width: 480px) {
     padding: 8px 18px;
     margin-top: 16px;
@@ -190,7 +179,6 @@ const CounterValue = styled.div`
   color: #fff;
   line-height: 1;
   letter-spacing: -0.5px;
-
   @media (max-width: 480px) { font-size: 1.2rem; }
 `;
 
@@ -200,7 +188,6 @@ const CounterLabel = styled.div`
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 700;
-
   @media (max-width: 480px) { font-size: 0.65rem; }
 `;
 
@@ -225,18 +212,13 @@ const BackLink = styled.button`
   transition: all 0.25s ease;
   z-index: 3;
 
-  svg {
-    transition: transform 0.25s ease;
-    width: 14px;
-    height: 14px;
-  }
+  svg { transition: transform 0.25s ease; width: 14px; height: 14px; }
 
   &:hover {
     background: rgba(74, 140, 247, 0.15);
     border-color: rgba(74, 140, 247, 0.4);
     color: #a8ccff;
     transform: translateX(-2px);
-
     svg { transform: translateX(-3px); }
   }
 
@@ -246,11 +228,7 @@ const BackLink = styled.button`
     padding: 5px 9px;
     font-size: 0.65rem;
     gap: 5px;
-
-    svg {
-      width: 12px;
-      height: 12px;
-    }
+    svg { width: 12px; height: 12px; }
   }
 `;
 
@@ -276,10 +254,7 @@ const SearchWrapper = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-
-  @media (max-width: 768px) {
-    min-width: 100%;
-  }
+  @media (max-width: 768px) { min-width: 100%; }
 `;
 
 const SearchInput = styled.input`
@@ -296,10 +271,7 @@ const SearchInput = styled.input`
   outline: none;
   transition: all 0.25s ease;
 
-  &::placeholder {
-    color: #556677;
-    font-weight: 400;
-  }
+  &::placeholder { color: #556677; font-weight: 400; }
 
   &:focus {
     border-color: rgba(74, 140, 247, 0.55);
@@ -341,7 +313,6 @@ const SearchClear = styled.button`
     border-color: rgba(239, 68, 68, 0.35);
     color: #f87171;
   }
-
   svg { width: 12px; height: 12px; stroke-width: 2.5; }
 `;
 
@@ -371,13 +342,8 @@ const RandomButton = styled.button`
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
   }
-
   &:active { transform: translateY(0) scale(0.98); }
-
-  @media (max-width: 768px) {
-    justify-content: center;
-    width: 100%;
-  }
+  @media (max-width: 768px) { justify-content: center; width: 100%; }
 `;
 
 const ExploreHeaderBtn = styled.button`
@@ -405,13 +371,8 @@ const ExploreHeaderBtn = styled.button`
     color: #fff;
     transform: translateY(-2px);
   }
-
   &:active { transform: translateY(0) scale(0.98); }
-
-  @media (max-width: 768px) {
-    justify-content: center;
-    width: 100%;
-  }
+  @media (max-width: 768px) { justify-content: center; width: 100%; }
 `;
 
 // ─── GRID ──────────────────────────────────────────────────
@@ -420,22 +381,18 @@ const Grid = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 
-  & > * {
-    animation: ${fadeInUp} 0.5s ease-out backwards;
-  }
+  & > * { animation: ${fadeInUp} 0.5s ease-out backwards; }
 
   @media (max-width: 768px) {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 20px;
   }
-
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 `;
 
-// ⭐ Wrapper simples — sem badge, sem moldura
 const FavoriteCardWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -444,9 +401,7 @@ const FavoriteCardWrapper = styled.div`
 
 // ─── NOTA PESSOAL ──────────────────────────────────────────
 const NoteBox = styled.div`
-  background: linear-gradient(135deg,
-    rgba(74, 140, 247, 0.06),
-    rgba(168, 85, 247, 0.03));
+  background: linear-gradient(135deg, rgba(74, 140, 247, 0.06), rgba(168, 85, 247, 0.03));
   border: 1px solid rgba(74, 140, 247, 0.15);
   border-radius: 12px;
   padding: 12px 14px;
@@ -457,9 +412,7 @@ const NoteBox = styled.div`
 
   &:hover {
     border-color: rgba(74, 140, 247, 0.3);
-    background: linear-gradient(135deg,
-      rgba(74, 140, 247, 0.1),
-      rgba(168, 85, 247, 0.05));
+    background: linear-gradient(135deg, rgba(74, 140, 247, 0.1), rgba(168, 85, 247, 0.05));
   }
 `;
 
@@ -480,10 +433,7 @@ const NoteHeader = styled.div`
     text-transform: uppercase;
   }
 
-  .actions {
-    display: flex;
-    gap: 4px;
-  }
+  .actions { display: flex; gap: 4px; }
 `;
 
 const NoteBtn = styled.button`
@@ -499,15 +449,8 @@ const NoteBtn = styled.button`
 
   svg { width: 14px; height: 14px; }
 
-  &:hover {
-    background: rgba(74, 140, 247, 0.15);
-    color: #7eb8ff;
-  }
-
-  &.delete:hover {
-    background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
-  }
+  &:hover { background: rgba(74, 140, 247, 0.15); color: #7eb8ff; }
+  &.delete:hover { background: rgba(239, 68, 68, 0.15); color: #f87171; }
 `;
 
 const NoteText = styled.div`
@@ -558,18 +501,10 @@ const NoteInput = styled.textarea`
   outline: none;
 
   &::placeholder { color: #556677; }
-
-  &:focus {
-    border-color: rgba(74, 140, 247, 0.6);
-    box-shadow: 0 0 0 3px rgba(74, 140, 247, 0.1);
-  }
+  &:focus { border-color: rgba(74, 140, 247, 0.6); box-shadow: 0 0 0 3px rgba(74, 140, 247, 0.1); }
 `;
 
-const NoteActions = styled.div`
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-`;
+const NoteActions = styled.div`display: flex; gap: 8px; justify-content: flex-end;`;
 
 const NoteSaveBtn = styled.button`
   padding: 6px 14px;
@@ -584,10 +519,7 @@ const NoteSaveBtn = styled.button`
   cursor: pointer;
   transition: all 0.2s ease;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-  }
+  &:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); }
 `;
 
 const NoteCancelBtn = styled.button`
@@ -602,20 +534,14 @@ const NoteCancelBtn = styled.button`
   cursor: pointer;
   transition: all 0.2s ease;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #cbd9ee;
-  }
+  &:hover { background: rgba(255, 255, 255, 0.05); color: #cbd9ee; }
 `;
 
 // ─── SKELETON ──────────────────────────────────────────────
 const SkeletonCard = styled.div`
   height: 280px;
   border-radius: 20px;
-  background: linear-gradient(90deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    rgba(255, 255, 255, 0.07) 50%,
-    rgba(255, 255, 255, 0.03) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.03) 100%);
   background-size: 800px 100%;
   animation: ${skeleton} 1.6s infinite linear;
   border: 1px solid rgba(255, 255, 255, 0.04);
@@ -645,10 +571,7 @@ const Empty = styled.div`
     -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 60%);
   }
 
-  @media (max-width: 480px) {
-    padding: 40px 20px 36px;
-    border-radius: 20px;
-  }
+  @media (max-width: 480px) { padding: 40px 20px 36px; border-radius: 20px; }
 `;
 
 const EmptyIcon = styled.div`
@@ -658,7 +581,6 @@ const EmptyIcon = styled.div`
   margin-bottom: 20px;
   color: #f87171;
   animation: ${pulse} 3s ease-in-out infinite;
-
   @media (max-width: 480px) { font-size: 3rem; margin-bottom: 16px; }
 `;
 
@@ -670,7 +592,6 @@ const EmptyTitle = styled.h3`
   margin: 0 0 14px 0;
   font-weight: 800;
   letter-spacing: -0.4px;
-
   @media (max-width: 480px) { font-size: 1.2rem; }
 `;
 
@@ -683,11 +604,7 @@ const EmptyText = styled.p`
   font-size: 0.95rem;
   line-height: 1.65;
 
-  strong {
-    color: #cbd9ee;
-    font-weight: 700;
-  }
-
+  strong { color: #cbd9ee; font-weight: 700; }
   @media (max-width: 480px) { font-size: 0.88rem; margin-bottom: 22px; }
 `;
 
@@ -717,11 +634,7 @@ const ExploreButton = styled.button`
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
   }
-
-  @media (max-width: 480px) {
-    padding: 12px 24px;
-    font-size: 0.88rem;
-  }
+  @media (max-width: 480px) { padding: 12px 24px; font-size: 0.88rem; }
 `;
 
 // ─── SUGESTÕES POPULARES ───────────────────────────────────
@@ -749,10 +662,7 @@ const SuggestionsHeader = styled.div`
     margin: 0;
     letter-spacing: -0.02em;
   }
-
-  @media (max-width: 480px) {
-    h4 { font-size: 1rem; }
-  }
+  @media (max-width: 480px) { h4 { font-size: 1rem; } }
 `;
 
 const SuggestionsGrid = styled.div`
@@ -760,10 +670,7 @@ const SuggestionsGrid = styled.div`
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   text-align: left;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
 `;
 
 const SuggestionCard = styled.div`
@@ -823,13 +730,7 @@ const SuggestionInfo = styled.div`
 
 // ─── ÍCONES SVG ────────────────────────────────────────────
 const HeartIcon = () => (
-  <svg
-    width="40"
-    height="40"
-    viewBox="0 0 24 24"
-    fill="url(#heartGradient)"
-    stroke="none"
-  >
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="url(#heartGradient)" stroke="none">
     <defs>
       <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#fb7185" />
@@ -841,16 +742,7 @@ const HeartIcon = () => (
 );
 
 const SearchIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="8" />
     <path d="m21 21-4.35-4.35" />
   </svg>
@@ -864,16 +756,7 @@ const XIcon = () => (
 );
 
 const BackArrow = () => (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M19 12H5" />
     <path d="m12 19-7-7 7-7" />
   </svg>
@@ -969,30 +852,36 @@ const Favoritos = () => {
     const loadFavorites = async () => {
       setLoading(true);
 
-      const result = await authService.getFavorites(userId);
+      try {
+        const result = await authService.getFavorites(userId);
 
-      if (result.success && result.data.length > 0) {
-        const favoriteBusinesses = businessData.filter(b =>
-          result.data.includes(b.id)
-        );
-        setFavorites(favoriteBusinesses);
+        if (result.success && result.data.length > 0) {
+          const favoriteBusinesses = businessData.filter(b =>
+            result.data.includes(b.id)
+          );
+          setFavorites(favoriteBusinesses);
 
-        const loadedNotes = {};
-        favoriteBusinesses.forEach(b => {
-          const note = loadNote(userId, b.id);
-          if (note) loadedNotes[b.id] = note;
-        });
-        setNotes(loadedNotes);
-      } else {
-        setFavorites([]);
-        setNotes({});
+          const loadedNotes = {};
+          favoriteBusinesses.forEach(b => {
+            const note = loadNote(userId, b.id);
+            if (note) loadedNotes[b.id] = note;
+          });
+          setNotes(loadedNotes);
+        } else {
+          setFavorites([]);
+          setNotes({});
+        }
+      } catch (error) {
+        console.error("Erro ao carregar favoritos:", error);
+        showToast('Erro ao carregar favoritos. Verifique sua conexão.', 'error');
+      } finally {
+        // 🛠️ IMPORTANTE: O loading para de rodar independente de erro ou sucesso
+        setLoading(false);
       }
-
-      setLoading(false);
     };
 
     loadFavorites();
-  }, [userId]);
+  }, [userId, showToast]);
 
   const filteredFavorites = useMemo(() => {
     if (!searchTerm.trim()) return favorites;
