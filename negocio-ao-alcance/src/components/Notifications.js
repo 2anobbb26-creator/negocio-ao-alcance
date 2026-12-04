@@ -21,12 +21,6 @@ const slideInItem = keyframes`
   to { opacity: 1; transform: translateX(0); }
 `;
 
-// ⭐ Animação de subida do painel mobile
-const slideUpMobile = keyframes`
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-`;
-
 const fadeInBackdrop = keyframes`
   from { opacity: 0; }
   to { opacity: 1; }
@@ -35,10 +29,6 @@ const fadeInBackdrop = keyframes`
 // ─── CONTAINER ─────────────────────────────────────────────
 const Container = styled.div`
   position: relative;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
 `;
 
 const BellButton = styled.button`
@@ -65,29 +55,6 @@ const BellButton = styled.button`
   }
 
   &:active { transform: scale(0.95); }
-
-  @media (max-width: 768px) {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    padding: 14px 18px;
-    justify-content: flex-start;
-    gap: 10px;
-    font-size: 1rem;
-    background: rgba(74, 140, 247, 0.06);
-    border: 1px solid rgba(74, 140, 247, 0.1);
-
-    &::after {
-      content: 'Notificações';
-      font-weight: 600;
-      color: #a8b8d8;
-    }
-
-    &:hover {
-      transform: none;
-      background: rgba(74, 140, 247, 0.15);
-    }
-  }
 `;
 
 const Badge = styled.span`
@@ -107,15 +74,6 @@ const Badge = styled.span`
   justify-content: center;
   border: 2px solid #0a1530;
   animation: ${pulse} 2s ease-in-out infinite;
-
-  @media (max-width: 768px) {
-    position: static;
-    margin-left: auto;
-    border: none;
-    min-width: 22px;
-    height: 22px;
-    font-size: 0.7rem;
-  }
 `;
 
 // ⭐ Backdrop escuro (só mobile)
@@ -126,14 +84,14 @@ const Backdrop = styled.div`
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75); /* Mais escuro para focar no painel */
+    background: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(4px);
     z-index: 9000;
     animation: ${fadeInBackdrop} 0.3s ease-out;
   }
 `;
 
-// ─── DROPDOWN (desktop) / BOTTOM SHEET (mobile) ────────────
+// ─── PAINEL DE NOTIFICAÇÕES ────────────────────────────────
 const Dropdown = styled.div`
   /* ═══════════ DESKTOP ═══════════ */
   position: absolute;
@@ -156,40 +114,18 @@ const Dropdown = styled.div`
     border-radius: 10px;
   }
 
-  /* ═══════════ MOBILE: BOTTOM SHEET ═══════════ */
+  /* ═══════════ MOBILE ═══════════ */
   @media (max-width: 768px) {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: auto;
-    width: 100%;
-    
-    /* 🛠️ AQUI ESTÁ O SEGREDO: 80% DA ALTURA DA TELA */
-    max-height: 80vh; 
-    min-height: 50vh;
-    
-    border-radius: 24px 24px 0 0;
-    border: none;
-    border-top: 1px solid rgba(74, 140, 247, 0.4);
-    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
-    animation: ${slideUpMobile} 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.075);
-    z-index: 9001; /* Acima do Backdrop */
-    padding-bottom: env(safe-area-inset-bottom, 0); /* Respiro para o iPhone */
-
-    /* Alça de arrastar */
-    &::before {
-      content: '';
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 42px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.2);
-      z-index: 10;
-    }
+    top: 70px; /* Desce do topo, logo abaixo da Navbar */
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-height: calc(100vh - 100px); /* Não vaza da tela */
+    border-radius: 20px;
+    border: 1px solid rgba(74, 140, 247, 0.4);
+    z-index: 9001;
+    padding-bottom: env(safe-area-inset-bottom, 0);
   }
 `;
 
@@ -204,10 +140,10 @@ const DropdownHeader = styled.div`
   top: 0;
   background: #0d1b3e;
   z-index: 2;
+  border-radius: 20px 20px 0 0;
 
   @media (max-width: 768px) {
-    padding: 28px 20px 14px; /* Espaço no topo para a alça */
-    flex-wrap: wrap;
+    padding: 16px 18px;
   }
 `;
 
@@ -224,10 +160,6 @@ const DropdownTitle = styled.h3`
     color: #7eb8ff;
     font-size: 0.82rem;
     font-weight: 700;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 1rem;
   }
 `;
 
@@ -246,12 +178,11 @@ const MarkAllButton = styled.button`
   &:hover { color: #a855f7; }
 
   @media (max-width: 768px) {
-    font-size: 0.78rem;
-    padding: 6px 0;
+    display: none; /* Esconde no mobile para não lotar o cabeçalho */
   }
 `;
 
-// ⭐ Botão de fechar visível
+// ⭐ Botão de fechar visível no mobile
 const CloseButton = styled.button`
   display: none;
 
@@ -259,8 +190,8 @@ const CloseButton = styled.button`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -268,11 +199,10 @@ const CloseButton = styled.button`
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
-    margin-left: auto;
 
     svg {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       stroke-width: 2.5;
     }
 
@@ -298,9 +228,8 @@ const GroupLabel = styled.div`
   z-index: 1;
 
   @media (max-width: 768px) {
-    padding: 12px 20px 6px;
-    font-size: 0.68rem;
-    top: 78px;
+    padding: 10px 18px 6px;
+    top: 61px; /* Ajusta para grudar no novo header */
   }
 `;
 
@@ -330,8 +259,8 @@ const NotificationItem = styled.div`
   &:last-child { border-bottom: none; }
 
   @media (max-width: 768px) {
-    padding: 16px 20px;
-    gap: 14px;
+    padding: 14px 18px;
+    gap: 12px;
 
     &:active {
       background: rgba(74, 140, 247, 0.15);
@@ -356,10 +285,10 @@ const NotificationIcon = styled.div`
   border: 1px solid ${props => props.$border || 'transparent'};
 
   @media (max-width: 768px) {
-    width: 44px;
-    height: 44px;
-    font-size: 1.4rem;
-    border-radius: 13px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    border-radius: 10px;
   }
 `;
 
@@ -376,8 +305,7 @@ const NotificationTitle = styled.div`
   line-height: 1.35;
 
   @media (max-width: 768px) {
-    font-size: 0.92rem;
-    margin-bottom: 5px;
+    font-size: 0.85rem;
   }
 `;
 
@@ -388,8 +316,7 @@ const NotificationText = styled.div`
   margin-bottom: 6px;
 
   @media (max-width: 768px) {
-    font-size: 0.82rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
   }
 `;
 
@@ -410,8 +337,7 @@ const NotificationTime = styled.div`
   }
 
   @media (max-width: 768px) {
-    font-size: 0.72rem;
-    gap: 8px;
+    font-size: 0.65rem;
   }
 `;
 
@@ -426,10 +352,10 @@ const UnreadDot = styled.span`
   box-shadow: 0 0 8px rgba(74, 140, 247, 0.8);
 
   @media (max-width: 768px) {
-    top: 24px;
-    right: 18px;
-    width: 9px;
-    height: 9px;
+    top: 18px;
+    right: 14px;
+    width: 7px;
+    height: 7px;
   }
 `;
 
@@ -442,8 +368,8 @@ const Empty = styled.div`
   gap: 14px;
 
   @media (max-width: 768px) {
-    padding: 48px 24px 56px;
-    gap: 16px;
+    padding: 40px 24px;
+    gap: 12px;
   }
 `;
 
@@ -467,10 +393,9 @@ const EmptyIconWrapper = styled.div`
   }
 
   @media (max-width: 768px) {
-    width: 88px;
-    height: 88px;
-
-    svg { width: 42px; height: 42px; }
+    width: 64px;
+    height: 64px;
+    svg { width: 30px; height: 30px; }
   }
 `;
 
@@ -481,7 +406,7 @@ const EmptyTitle = styled.div`
   letter-spacing: -0.01em;
 
   @media (max-width: 768px) {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
   }
 `;
 
@@ -492,8 +417,7 @@ const EmptyText = styled.div`
   max-width: 260px;
 
   @media (max-width: 768px) {
-    font-size: 0.85rem;
-    max-width: 280px;
+    font-size: 0.8rem;
   }
 `;
 
@@ -679,11 +603,9 @@ const Notifications = () => {
               </DropdownTitle>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                {unreadCount > 0 && (
-                  <MarkAllButton onClick={handleMarkAllRead}>
-                    Marcar todas
-                  </MarkAllButton>
-                )}
+                <MarkAllButton onClick={handleMarkAllRead}>
+                  Marcar todas
+                </MarkAllButton>
                 <CloseButton onClick={handleClose} aria-label="Fechar">
                   <XIcon />
                 </CloseButton>
