@@ -16,6 +16,11 @@ const pulse = keyframes`
   50%      { transform: scale(1.08); }
 `;
 
+const brilhoDeslizante = keyframes`
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+`;
+
 const Page = styled.div`
   max-width: 900px;
   margin: 0 auto;
@@ -471,6 +476,242 @@ const Empty = styled.div`
   }
 `;
 
+// ─── ESTILOS TECNOLÓGICOS PARA METAS CONCLUÍDAS ─────────────────
+const CardTecnologico = styled.div`
+  position: relative;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(251, 191, 36, 0.1);
+  transition: all 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    opacity: 0.8;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(251, 191, 36, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(251, 191, 36, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 18px;
+    border-radius: 16px;
+  }
+`;
+
+const HeaderTec = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+
+  @media (max-width: 480px) {
+    gap: 8px;
+  }
+`;
+
+const IconeTec = styled.div`
+  font-size: 1.8rem;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 12px;
+
+  @media (max-width: 480px) {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+`;
+
+const TituloTec = styled.h3`
+  flex: 1;
+  color: #eef4ff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.02em;
+
+  @media (max-width: 480px) {
+    font-size: 1rem;
+  }
+`;
+
+const BadgeTec = styled.span`
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #0a1530;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+  white-space: nowrap;
+`;
+
+const ValoresTec = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+const ValorAtingido = styled.div`
+  color: #fbbf24;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  
+  span {
+    color: rgba(251, 191, 36, 0.5);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.4rem;
+    span { font-size: 0.85rem; }
+  }
+`;
+
+const DataTec = styled.div`
+  color: #8899aa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  @media (max-width: 480px) {
+    font-size: 0.75rem;
+  }
+`;
+
+const ProgressoBarra = styled.div`
+  height: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+`;
+
+const ProgressoPreenchido = styled.div`
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde047);
+  border-radius: 999px;
+  position: relative;
+`;
+
+const BrilhoEfeito = styled.div`
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: ${brilhoDeslizante} 2s infinite linear;
+  border-radius: 999px;
+`;
+
+const HistoricoVendas = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+`;
+
+const ItemVenda = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 0.85rem;
+
+  .desc {
+    color: #a8b8d8;
+  }
+
+  .valor {
+    color: #86efac;
+    font-weight: 800;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.75rem;
+    padding: 8px 10px;
+  }
+`;
+
+const AcaoTec = styled.div`
+  position: relative;
+  z-index: 1;
+`;
+
+const ButtonGoldTec = styled.button`
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.1));
+  color: #fbbf24;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &:hover {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #0a1530;
+    box-shadow: 0 8px 24px rgba(251, 191, 36, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+`;
+
 // ─── COMPONENTE ────────────────────────────────────────────
 const Metas = () => {
   const navigate = useNavigate();
@@ -547,7 +788,11 @@ const Metas = () => {
     const user = auth.currentUser;
     if (!user) return;
     const key = `metas_${user.uid}`;
-    const novasMetas = [novaMeta, ...metas];
+    
+    // 🔥 Remove a meta antiga e adiciona a nova no início
+    const novasMetas = metas.filter(m => m.id !== metaConcluida.id);
+    novasMetas.unshift(novaMeta);
+    
     localStorage.setItem(key, JSON.stringify(novasMetas));
     setMetas(novasMetas);
     showToast(`🚀 Novo desafio: R$ ${novoObjetivo.toLocaleString('pt-BR')}!`, 'success', 3000);
@@ -688,45 +933,48 @@ const Metas = () => {
         );
       })}
 
-      {/* Metas concluídas */}
+      {/* Metas concluídas (NOVO VISUAL TECNOLÓGICO) */}
       {metasConcluidas.length > 0 && (
         <>
           <SectionTitle>🏆 Metas Concluídas</SectionTitle>
           {metasConcluidas.map(meta => (
-            <Card key={meta.id} $concluida>
-              <GoalTitle>
-                {meta.emoji} {meta.titulo}
-                <BadgeConcluida>✅ Concluída</BadgeConcluida>
-              </GoalTitle>
-              <GoalValue style={{ color: '#fbbf24' }}>
-                R$ {meta.atual.toLocaleString('pt-BR')} / R$ {meta.objetivo.toLocaleString('pt-BR')}
-              </GoalValue>
-              <GoalMeta>
-                Concluída em {new Date(meta.concluidaEm).toLocaleDateString('pt-BR')}
-              </GoalMeta>
+            <CardTecnologico key={meta.id}>
+              <HeaderTec>
+                <IconeTec>{meta.emoji}</IconeTec>
+                <TituloTec>{meta.titulo}</TituloTec>
+                <BadgeTec>✅ Concluída</BadgeTec>
+              </HeaderTec>
 
-              <ProgressBar>
-                <ProgressFill $percent={100} $concluida />
-              </ProgressBar>
+              <ValoresTec>
+                <ValorAtingido>
+                  R$ {meta.atual.toLocaleString('pt-BR')}
+                  <span>/ R$ {meta.objetivo.toLocaleString('pt-BR')}</span>
+                </ValorAtingido>
+                <DataTec>
+                  📅 {new Date(meta.concluidaEm).toLocaleDateString('pt-BR')}
+                </DataTec>
+              </ValoresTec>
 
-              {/* 🆕 BOTÃO PARA ACEITAR NOVO DESAFIO DEPOIS */}
-              <ButtonRow>
-                <ButtonGold onClick={() => aceitarDesafioDeMeta(meta)}>
-                  🚀 Aceitar novo desafio (R$ {calcularProximoObjetivo(meta).toLocaleString('pt-BR')})
-                </ButtonGold>
-              </ButtonRow>
+              <ProgressoBarra>
+                <ProgressoPreenchido />
+                <BrilhoEfeito />
+              </ProgressoBarra>
 
-              {meta.vendas && meta.vendas.length > 0 && (
-                <HistoryList>
-                  {meta.vendas.slice().reverse().map(venda => (
-                    <HistoryItem key={venda.id}>
-                      <span className="desc">{venda.descricao}</span>
-                      <span className="valor">+ R$ {venda.valor.toFixed(2)}</span>
-                    </HistoryItem>
-                  ))}
-                </HistoryList>
-              )}
-            </Card>
+              <HistoricoVendas>
+                {meta.vendas?.map(venda => (
+                  <ItemVenda key={venda.id}>
+                    <span className="desc">{venda.descricao}</span>
+                    <span className="valor">+ R$ {venda.valor.toFixed(2)}</span>
+                  </ItemVenda>
+                ))}
+              </HistoricoVendas>
+
+              <AcaoTec>
+                <ButtonGoldTec onClick={() => aceitarDesafioDeMeta(meta)}>
+                  🚀 Aceitar novo desafio
+                </ButtonGoldTec>
+              </AcaoTec>
+            </CardTecnologico>
           ))}
         </>
       )}
