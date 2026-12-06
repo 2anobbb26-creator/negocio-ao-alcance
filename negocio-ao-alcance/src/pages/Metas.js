@@ -2,12 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import styled, { keyframes } from 'styled-components';
+import confetti from 'canvas-confetti';
 import { auth } from '../services/firebase';
 import { useToast } from '../components/Toast';
 
 const fadeInUp = keyframes`
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
+`;
+
+const pulse = keyframes`
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
 `;
 
 const Page = styled.div`
@@ -42,10 +48,18 @@ const Subtitle = styled.p`
 const Card = styled.div`
   padding: 24px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: ${p => p.$concluida
+    ? 'linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(34, 197, 94, 0.08))'
+    : 'rgba(255, 255, 255, 0.03)'};
+  border: 1px solid ${p => p.$concluida
+    ? 'rgba(251, 191, 36, 0.4)'
+    : 'rgba(255, 255, 255, 0.08)'};
   margin-bottom: 16px;
   animation: ${fadeInUp} 0.5s ease-out;
+  box-shadow: ${p => p.$concluida
+    ? '0 0 30px rgba(251, 191, 36, 0.2)'
+    : 'none'};
+  transition: all 0.3s;
 
   @media (max-width: 480px) {
     padding: 18px 16px;
@@ -61,10 +75,31 @@ const GoalTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 
   @media (max-width: 480px) {
     font-size: 0.95rem;
     gap: 8px;
+  }
+`;
+
+const BadgeConcluida = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  border-radius: 999px;
+  color: #fbbf24;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  @media (max-width: 480px) {
+    font-size: 0.56rem;
+    padding: 2px 8px;
   }
 `;
 
@@ -101,9 +136,14 @@ const ProgressBar = styled.div`
 const ProgressFill = styled.div`
   height: 100%;
   width: ${p => p.$percent}%;
-  background: linear-gradient(90deg, #4f7cff, #22c55e);
+  background: ${p => p.$concluida
+    ? 'linear-gradient(90deg, #fbbf24, #f59e0b)'
+    : 'linear-gradient(90deg, #4f7cff, #22c55e)'};
   border-radius: 999px;
   transition: width 0.6s ease;
+  box-shadow: ${p => p.$concluida
+    ? '0 0 12px rgba(251, 191, 36, 0.5)'
+    : 'none'};
 `;
 
 const ProgressMeta = styled.div`
@@ -148,6 +188,17 @@ const Button = styled.button`
     width: 100%;
     padding: 12px;
     font-size: 0.82rem;
+  }
+`;
+
+const ButtonGold = styled(Button)`
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #0a1530;
+  box-shadow: 0 8px 24px rgba(251, 191, 36, 0.4);
+
+  &:hover {
+    background: linear-gradient(135deg, #fcd34d, #fbbf24);
+    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.6);
   }
 `;
 
@@ -234,9 +285,7 @@ const HistoryItem = styled.div`
       margin-bottom: 4px;
     }
 
-    .valor {
-      margin-left: auto;
-    }
+    .valor { margin-left: auto; }
   }
 `;
 
@@ -271,6 +320,69 @@ const Modal = styled.div`
     padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
     max-height: 90vh;
     overflow-y: auto;
+  }
+`;
+
+const ModalParabens = styled(Modal)`
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  text-align: center;
+  box-shadow: 0 0 60px rgba(251, 191, 36, 0.3);
+`;
+
+const IconeGrande = styled.div`
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  animation: ${pulse} 1.5s ease-in-out infinite;
+
+  @media (max-width: 480px) { font-size: 2.8rem; }
+`;
+
+const TituloParabens = styled.h2`
+  color: #fbbf24;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+
+  @media (max-width: 480px) { font-size: 1.2rem; }
+`;
+
+const TextoParabens = styled.p`
+  color: #a8b8d8;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+  line-height: 1.5;
+
+  strong { color: #eef4ff; }
+
+  @media (max-width: 480px) { font-size: 0.82rem; }
+`;
+
+const NovoDesafioBox = styled.div`
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 14px;
+
+  .label {
+    color: #fbbf24;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .value {
+    color: #fbbf24;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+
+    .value { font-size: 1.3rem; }
   }
 `;
 
@@ -352,6 +464,7 @@ const Metas = () => {
   const [modalMeta, setModalMeta] = useState(null);
   const [valorVenda, setValorVenda] = useState('');
   const [descricao, setDescricao] = useState('');
+  const [metaBatida, setMetaBatida] = useState(null);
 
   useEffect(() => {
     const user = auth.currentUser;
@@ -367,6 +480,31 @@ const Metas = () => {
     const key = `metas_${user.uid}`;
     localStorage.setItem(key, JSON.stringify(novasMetas));
     setMetas(novasMetas);
+  };
+
+  const dispararConfete = () => {
+    confetti({
+      particleCount: 150,
+      spread: 90,
+      origin: { y: 0.6 },
+      colors: ['#fbbf24', '#22c55e', '#4f7cff', '#a855f7'],
+    });
+    setTimeout(() => {
+      confetti({
+        particleCount: 80,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0 },
+        colors: ['#fbbf24', '#22c55e'],
+      });
+      confetti({
+        particleCount: 80,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1 },
+        colors: ['#fbbf24', '#a855f7'],
+      });
+    }, 250);
   };
 
   const registrarVenda = () => {
@@ -392,17 +530,25 @@ const Metas = () => {
       };
     });
 
-    salvarMetas(novasMetas);
+    const meta = novasMetas.find(m => m.id === modalMeta.id);
+    const bateuMeta = meta && meta.atual >= meta.objetivo && !meta.concluida;
+
+    if (bateuMeta) {
+      // Marca como concluída
+      const atualizadas = novasMetas.map(m =>
+        m.id === meta.id ? { ...m, concluida: true, concluidaEm: Date.now() } : m
+      );
+      salvarMetas(atualizadas);
+      setMetaBatida(meta);
+      dispararConfete();
+    } else {
+      salvarMetas(novasMetas);
+      showToast(`💰 Venda de R$ ${valor.toFixed(2)} registrada!`, 'success', 2000);
+    }
+
     setModalMeta(null);
     setValorVenda('');
     setDescricao('');
-
-    const meta = novasMetas.find(m => m.id === modalMeta.id);
-    if (meta && meta.atual >= meta.objetivo) {
-      showToast('🎉 Meta batida! Parabéns!', 'success', 3000);
-    } else {
-      showToast(`💰 Venda de R$ ${valor.toFixed(2)} registrada!`, 'success', 2000);
-    }
   };
 
   const excluirVenda = (metaId, vendaId) => {
@@ -417,6 +563,42 @@ const Metas = () => {
     });
     salvarMetas(novasMetas);
     showToast('🗑️ Venda removida', 'info');
+  };
+
+  const calcularProximoObjetivo = (metaAtual) => {
+    // Sempre aumenta em 2.5x o objetivo anterior, arredondado
+    const proximo = metaAtual.objetivo * 2.5;
+    // Arredonda para um número "bonito"
+    if (proximo < 1000) return Math.ceil(proximo / 100) * 100;
+    if (proximo < 10000) return Math.ceil(proximo / 500) * 500;
+    return Math.ceil(proximo / 1000) * 1000;
+  };
+
+  const aceitarNovoDesafio = () => {
+    if (!metaBatida) return;
+
+    const novoObjetivo = calcularProximoObjetivo(metaBatida);
+    const novaMeta = {
+      id: `meta_${Date.now()}`,
+      titulo: `Superar ${metaBatida.titulo}`,
+      emoji: metaBatida.emoji || '🚀',
+      businessId: metaBatida.businessId,
+      objetivo: novoObjetivo,
+      atual: 0,
+      criadaEm: Date.now(),
+      prazo: Date.now() + 90 * 24 * 60 * 60 * 1000,
+      vendas: [],
+      desafioAnterior: metaBatida.objetivo,
+    };
+
+    const user = auth.currentUser;
+    if (!user) return;
+    const key = `metas_${user.uid}`;
+    const novasMetas = [novaMeta, ...metas];
+    localStorage.setItem(key, JSON.stringify(novasMetas));
+    setMetas(novasMetas);
+    setMetaBatida(null);
+    showToast(`🚀 Novo desafio: R$ ${novoObjetivo.toLocaleString('pt-BR')}!`, 'success', 3000);
   };
 
   if (metas.length === 0) {
@@ -437,13 +619,18 @@ const Metas = () => {
     );
   }
 
+  // Separa metas ativas de concluídas
+  const metasAtivas = metas.filter(m => !m.concluida);
+  const metasConcluidas = metas.filter(m => m.concluida);
+
   return (
     <Page>
       <Helmet><title>Minhas Metas | Negócio ao Alcance</title></Helmet>
       <Title>🎯 Minhas Metas</Title>
       <Subtitle>Acompanhe seus objetivos de faturamento</Subtitle>
 
-      {metas.map(meta => {
+      {/* Metas ativas */}
+      {metasAtivas.map(meta => {
         const percent = Math.min(100, Math.round((meta.atual / meta.objetivo) * 100));
         return (
           <Card key={meta.id}>
@@ -493,6 +680,33 @@ const Metas = () => {
         );
       })}
 
+      {/* Metas concluídas */}
+      {metasConcluidas.length > 0 && (
+        <>
+          <Subtitle style={{ marginTop: 32, fontSize: '1.1rem', color: '#fbbf24', fontWeight: 800 }}>
+            ✅ Metas Concluídas
+          </Subtitle>
+          {metasConcluidas.map(meta => (
+            <Card key={meta.id} $concluida>
+              <GoalTitle>
+                {meta.emoji} {meta.titulo}
+                <BadgeConcluida>✅ Concluída</BadgeConcluida>
+              </GoalTitle>
+              <GoalValue style={{ color: '#fbbf24' }}>
+                R$ {meta.atual.toLocaleString('pt-BR')} / R$ {meta.objetivo.toLocaleString('pt-BR')}
+              </GoalValue>
+              <GoalMeta>
+                Concluída em {new Date(meta.concluidaEm).toLocaleDateString('pt-BR')}
+              </GoalMeta>
+
+              <ProgressBar>
+                <ProgressFill $percent={100} $concluida />
+              </ProgressBar>
+            </Card>
+          ))}
+        </>
+      )}
+
       {/* Modal de registrar venda */}
       {modalMeta && (
         <ModalOverlay onClick={() => setModalMeta(null)}>
@@ -533,6 +747,44 @@ const Metas = () => {
               </Button>
             </ButtonRow>
           </Modal>
+        </ModalOverlay>
+      )}
+
+      {/* Modal de meta batida + desbloqueio */}
+      {metaBatida && (
+        <ModalOverlay onClick={() => setMetaBatida(null)}>
+          <ModalParabens onClick={(e) => e.stopPropagation()}>
+            <IconeGrande>🎉</IconeGrande>
+            <TituloParabens>Meta Batida!</TituloParabens>
+            <TextoParabens>
+              Você faturou <strong>R$ {metaBatida.objetivo.toLocaleString('pt-BR')}</strong> com{' '}
+              <strong>{metaBatida.titulo}</strong>!
+            </TextoParabens>
+            <TextoParabens>
+              Em apenas <strong>{Math.ceil((Date.now() - metaBatida.criadaEm) / 86400000)} dias</strong>.
+            </TextoParabens>
+
+            <NovoDesafioBox>
+              <div className="label">🎁 Desbloqueado</div>
+              <div className="value">
+                R$ {calcularProximoObjetivo(metaBatida).toLocaleString('pt-BR')}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: '#a8d5b8', marginTop: 4 }}>
+                Seu próximo objetivo
+              </div>
+            </NovoDesafioBox>
+
+            <ButtonGold onClick={aceitarNovoDesafio}>
+              🚀 Aceitar novo desafio
+            </ButtonGold>
+
+            <ButtonGhost
+              onClick={() => setMetaBatida(null)}
+              style={{ marginTop: 8 }}
+            >
+              Depois
+            </ButtonGhost>
+          </ModalParabens>
         </ModalOverlay>
       )}
     </Page>
