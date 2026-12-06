@@ -45,6 +45,21 @@ const Subtitle = styled.p`
   }
 `;
 
+const SectionTitle = styled.h2`
+  color: #fbbf24;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 32px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+    margin: 24px 0 12px;
+  }
+`;
+
 const Card = styled.div`
   padding: 24px;
   border-radius: 20px;
@@ -507,6 +522,37 @@ const Metas = () => {
     }, 250);
   };
 
+  const calcularProximoObjetivo = (metaAtual) => {
+    const proximo = metaAtual.objetivo * 2.5;
+    if (proximo < 1000) return Math.ceil(proximo / 100) * 100;
+    if (proximo < 10000) return Math.ceil(proximo / 500) * 500;
+    return Math.ceil(proximo / 1000) * 1000;
+  };
+
+  const aceitarDesafioDeMeta = (metaConcluida) => {
+    const novoObjetivo = calcularProximoObjetivo(metaConcluida);
+    const novaMeta = {
+      id: `meta_${Date.now()}`,
+      titulo: `Superar ${metaConcluida.titulo}`,
+      emoji: metaConcluida.emoji || '🚀',
+      businessId: metaConcluida.businessId,
+      objetivo: novoObjetivo,
+      atual: 0,
+      criadaEm: Date.now(),
+      prazo: Date.now() + 90 * 24 * 60 * 60 * 1000,
+      vendas: [],
+      desafioAnterior: metaConcluida.objetivo,
+    };
+
+    const user = auth.currentUser;
+    if (!user) return;
+    const key = `metas_${user.uid}`;
+    const novasMetas = [novaMeta, ...metas];
+    localStorage.setItem(key, JSON.stringify(novasMetas));
+    setMetas(novasMetas);
+    showToast(`🚀 Novo desafio: R$ ${novoObjetivo.toLocaleString('pt-BR')}!`, 'success', 3000);
+  };
+
   const registrarVenda = () => {
     if (!modalMeta) return;
     const valor = parseFloat(valorVenda.replace(',', '.')) || 0;
@@ -534,7 +580,6 @@ const Metas = () => {
     const bateuMeta = meta && meta.atual >= meta.objetivo && !meta.concluida;
 
     if (bateuMeta) {
-      // Marca como concluída
       const atualizadas = novasMetas.map(m =>
         m.id === meta.id ? { ...m, concluida: true, concluidaEm: Date.now() } : m
       );
@@ -565,42 +610,6 @@ const Metas = () => {
     showToast('🗑️ Venda removida', 'info');
   };
 
-  const calcularProximoObjetivo = (metaAtual) => {
-    // Sempre aumenta em 2.5x o objetivo anterior, arredondado
-    const proximo = metaAtual.objetivo * 2.5;
-    // Arredonda para um número "bonito"
-    if (proximo < 1000) return Math.ceil(proximo / 100) * 100;
-    if (proximo < 10000) return Math.ceil(proximo / 500) * 500;
-    return Math.ceil(proximo / 1000) * 1000;
-  };
-
-  const aceitarNovoDesafio = () => {
-    if (!metaBatida) return;
-
-    const novoObjetivo = calcularProximoObjetivo(metaBatida);
-    const novaMeta = {
-      id: `meta_${Date.now()}`,
-      titulo: `Superar ${metaBatida.titulo}`,
-      emoji: metaBatida.emoji || '🚀',
-      businessId: metaBatida.businessId,
-      objetivo: novoObjetivo,
-      atual: 0,
-      criadaEm: Date.now(),
-      prazo: Date.now() + 90 * 24 * 60 * 60 * 1000,
-      vendas: [],
-      desafioAnterior: metaBatida.objetivo,
-    };
-
-    const user = auth.currentUser;
-    if (!user) return;
-    const key = `metas_${user.uid}`;
-    const novasMetas = [novaMeta, ...metas];
-    localStorage.setItem(key, JSON.stringify(novasMetas));
-    setMetas(novasMetas);
-    setMetaBatida(null);
-    showToast(`🚀 Novo desafio: R$ ${novoObjetivo.toLocaleString('pt-BR')}!`, 'success', 3000);
-  };
-
   if (metas.length === 0) {
     return (
       <Page>
@@ -619,7 +628,6 @@ const Metas = () => {
     );
   }
 
-  // Separa metas ativas de concluídas
   const metasAtivas = metas.filter(m => !m.concluida);
   const metasConcluidas = metas.filter(m => m.concluida);
 
@@ -683,9 +691,7 @@ const Metas = () => {
       {/* Metas concluídas */}
       {metasConcluidas.length > 0 && (
         <>
-          <Subtitle style={{ marginTop: 32, fontSize: '1.1rem', color: '#fbbf24', fontWeight: 800 }}>
-            ✅ Metas Concluídas
-          </Subtitle>
+          <SectionTitle>🏆 Metas Concluídas</SectionTitle>
           {metasConcluidas.map(meta => (
             <Card key={meta.id} $concluida>
               <GoalTitle>
@@ -702,6 +708,24 @@ const Metas = () => {
               <ProgressBar>
                 <ProgressFill $percent={100} $concluida />
               </ProgressBar>
+
+              {/* 🆕 BOTÃO PARA ACEITAR NOVO DESAFIO DEPOIS */}
+              <ButtonRow>
+                <ButtonGold onClick={() => aceitarDesafioDeMeta(meta)}>
+                  🚀 Aceitar novo desafio (R$ {calcularProximoObjetivo(meta).toLocaleString('pt-BR')})
+                </ButtonGold>
+              </ButtonRow>
+
+              {meta.vendas && meta.vendas.length > 0 && (
+                <HistoryList>
+                  {meta.vendas.slice().reverse().map(venda => (
+                    <HistoryItem key={venda.id}>
+                      <span className="desc">{venda.descricao}</span>
+                      <span className="valor">+ R$ {venda.valor.toFixed(2)}</span>
+                    </HistoryItem>
+                  ))}
+                </HistoryList>
+              )}
             </Card>
           ))}
         </>
@@ -774,7 +798,10 @@ const Metas = () => {
               </div>
             </NovoDesafioBox>
 
-            <ButtonGold onClick={aceitarNovoDesafio}>
+            <ButtonGold onClick={() => {
+              aceitarDesafioDeMeta(metaBatida);
+              setMetaBatida(null);
+            }}>
               🚀 Aceitar novo desafio
             </ButtonGold>
 
