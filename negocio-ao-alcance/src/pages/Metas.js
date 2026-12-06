@@ -224,6 +224,20 @@ const HistoryItem = styled.div`
     font-size: 0.75rem;
     padding: 8px 10px;
   }
+
+  @media (max-width: 360px) {
+    flex-wrap: wrap;
+
+    .desc {
+      width: 100%;
+      white-space: normal;
+      margin-bottom: 4px;
+    }
+
+    .valor {
+      margin-left: auto;
+    }
+  }
 `;
 
 const ModalOverlay = styled.div`
@@ -254,7 +268,7 @@ const Modal = styled.div`
 
   @media (max-width: 480px) {
     border-radius: 20px 20px 0 0;
-    padding: 24px 20px;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
     max-height: 90vh;
     overflow-y: auto;
   }
