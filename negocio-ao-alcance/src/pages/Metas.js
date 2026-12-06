@@ -68,17 +68,10 @@ const SectionTitle = styled.h2`
 const Card = styled.div`
   padding: 24px;
   border-radius: 20px;
-  background: ${p => p.$concluida
-    ? 'linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(34, 197, 94, 0.08))'
-    : 'rgba(255, 255, 255, 0.03)'};
-  border: 1px solid ${p => p.$concluida
-    ? 'rgba(251, 191, 36, 0.4)'
-    : 'rgba(255, 255, 255, 0.08)'};
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: 16px;
   animation: ${fadeInUp} 0.5s ease-out;
-  box-shadow: ${p => p.$concluida
-    ? '0 0 30px rgba(251, 191, 36, 0.2)'
-    : 'none'};
   transition: all 0.3s;
 
   @media (max-width: 480px) {
@@ -103,22 +96,23 @@ const GoalTitle = styled.h3`
   }
 `;
 
-const BadgeConcluida = styled.span`
+const BadgeBonus = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  background: rgba(251, 191, 36, 0.2);
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.4);
   border-radius: 999px;
-  color: #fbbf24;
-  font-size: 0.62rem;
+  color: #4ade80;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  animation: ${pulse} 2s infinite;
 
   @media (max-width: 480px) {
-    font-size: 0.56rem;
+    font-size: 0.55rem;
     padding: 2px 8px;
   }
 `;
@@ -190,35 +184,69 @@ const ButtonRow = styled.div`
   }
 `;
 
-const Button = styled.button`
+// 🟢 NOVO VISUAL DO BOTÃO DE REGISTRAR VENDA
+const ButtonVenda = styled.button`
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(22, 163, 74, 0.1));
+  color: #4ade80;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.03em;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+  }
+
+  &:active { transform: translateY(0) scale(0.98); }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 14px;
+    font-size: 0.85rem;
+  }
+`;
+
+const ButtonGold = styled.button`
   padding: 10px 20px;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #fff;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #0a1530;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s;
-
-  &:hover { transform: translateY(-2px); }
-
-  @media (max-width: 480px) {
-    width: 100%;
-    padding: 12px;
-    font-size: 0.82rem;
-  }
-`;
-
-const ButtonGold = styled(Button)`
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  color: #0a1530;
   box-shadow: 0 8px 24px rgba(251, 191, 36, 0.4);
 
   &:hover {
     background: linear-gradient(135deg, #fcd34d, #fbbf24);
     box-shadow: 0 12px 32px rgba(251, 191, 36, 0.6);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.82rem;
   }
 `;
 
@@ -399,9 +427,14 @@ const NovoDesafioBox = styled.div`
     font-weight: 800;
   }
 
+  .bonus {
+    font-size: 0.75rem;
+    color: #86efac;
+    margin-top: 4px;
+  }
+
   @media (max-width: 480px) {
     padding: 12px;
-
     .value { font-size: 1.3rem; }
   }
 `;
@@ -469,7 +502,6 @@ const Empty = styled.div`
 
   @media (max-width: 480px) {
     padding: 40px 14px;
-
     .icon { font-size: 2.2rem; }
     h3 { font-size: 0.98rem; }
     p { font-size: 0.78rem; }
@@ -524,9 +556,7 @@ const HeaderTec = styled.div`
   z-index: 1;
   flex-wrap: wrap;
 
-  @media (max-width: 480px) {
-    gap: 8px;
-  }
+  @media (max-width: 480px) { gap: 8px; }
 `;
 
 const IconeTec = styled.div`
@@ -554,9 +584,7 @@ const TituloTec = styled.h3`
   margin: 0;
   letter-spacing: 0.02em;
 
-  @media (max-width: 480px) {
-    font-size: 1rem;
-  }
+  @media (max-width: 480px) { font-size: 1rem; }
 `;
 
 const BadgeTec = styled.span`
@@ -610,9 +638,7 @@ const DataTec = styled.div`
   align-items: center;
   gap: 6px;
 
-  @media (max-width: 480px) {
-    font-size: 0.75rem;
-  }
+  @media (max-width: 480px) { font-size: 0.75rem; }
 `;
 
 const ProgressoBarra = styled.div`
@@ -661,14 +687,8 @@ const ItemVenda = styled.div`
   border-radius: 8px;
   font-size: 0.85rem;
 
-  .desc {
-    color: #a8b8d8;
-  }
-
-  .valor {
-    color: #86efac;
-    font-weight: 800;
-  }
+  .desc { color: #a8b8d8; }
+  .valor { color: #86efac; font-weight: 800; }
 
   @media (max-width: 480px) {
     font-size: 0.75rem;
@@ -707,9 +727,7 @@ const ButtonGoldTec = styled.button`
     transform: translateY(-2px);
   }
 
-  &:active {
-    transform: translateY(0);
-  }
+  &:active { transform: translateY(0); }
 `;
 
 // ─── COMPONENTE ────────────────────────────────────────────
@@ -746,20 +764,8 @@ const Metas = () => {
       colors: ['#fbbf24', '#22c55e', '#4f7cff', '#a855f7'],
     });
     setTimeout(() => {
-      confetti({
-        particleCount: 80,
-        angle: 60,
-        spread: 60,
-        origin: { x: 0 },
-        colors: ['#fbbf24', '#22c55e'],
-      });
-      confetti({
-        particleCount: 80,
-        angle: 120,
-        spread: 60,
-        origin: { x: 1 },
-        colors: ['#fbbf24', '#a855f7'],
-      });
+      confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#fbbf24', '#22c55e'] });
+      confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#fbbf24', '#a855f7'] });
     }, 250);
   };
 
@@ -772,13 +778,22 @@ const Metas = () => {
 
   const aceitarDesafioDeMeta = (metaConcluida) => {
     const novoObjetivo = calcularProximoObjetivo(metaConcluida);
+    
+    // 🔥 BÔNUS DE INÍCIO (10% do objetivo anterior para dar um empurrãozinho)
+    const bonusInicio = Math.floor(metaConcluida.objetivo * 0.1);
+
+    // Limpa o título para não ficar "Superar Superar..."
+    const tituloLimpo = metaConcluida.titulo.replace(/^Superar\s+/i, '');
+    const tituloNovo = `Superar ${tituloLimpo}`;
+
     const novaMeta = {
       id: `meta_${Date.now()}`,
-      titulo: `Superar ${metaConcluida.titulo}`,
+      titulo: tituloNovo,
       emoji: metaConcluida.emoji || '🚀',
       businessId: metaConcluida.businessId,
       objetivo: novoObjetivo,
-      atual: 0,
+      atual: bonusInicio, 
+      bonusInicio: bonusInicio, // Salva para exibir o badge
       criadaEm: Date.now(),
       prazo: Date.now() + 90 * 24 * 60 * 60 * 1000,
       vendas: [],
@@ -789,13 +804,14 @@ const Metas = () => {
     if (!user) return;
     const key = `metas_${user.uid}`;
     
-    // 🔥 Remove a meta antiga e adiciona a nova no início
+    // Remove a meta antiga e adiciona a nova no topo
     const novasMetas = metas.filter(m => m.id !== metaConcluida.id);
     novasMetas.unshift(novaMeta);
     
     localStorage.setItem(key, JSON.stringify(novasMetas));
     setMetas(novasMetas);
-    showToast(`🚀 Novo desafio: R$ ${novoObjetivo.toLocaleString('pt-BR')}!`, 'success', 3000);
+    
+    showToast(`🚀 Desafio aceito! Você já começou com R$ ${bonusInicio.toLocaleString('pt-BR')} de bônus!`, 'success', 4000);
   };
 
   const registrarVenda = () => {
@@ -865,9 +881,9 @@ const Metas = () => {
           <div className="icon">🎯</div>
           <h3>Nenhuma meta ainda</h3>
           <p>Conclua o roteiro de um negócio para desbloquear seu primeiro desafio!</p>
-          <Button onClick={() => navigate('/ferramentas')} style={{ marginTop: 20 }}>
+          <ButtonGold onClick={() => navigate('/ferramentas')} style={{ marginTop: 20 }}>
             Explorar negócios
-          </Button>
+          </ButtonGold>
         </Empty>
       </Page>
     );
@@ -889,6 +905,9 @@ const Metas = () => {
           <Card key={meta.id}>
             <GoalTitle>
               {meta.emoji} {meta.titulo}
+              {meta.bonusInicio && (
+                <BadgeBonus>✨ + R$ {meta.bonusInicio.toLocaleString('pt-BR')} Bônus</BadgeBonus>
+              )}
             </GoalTitle>
             <GoalValue>
               R$ {meta.atual.toLocaleString('pt-BR')} / R$ {meta.objetivo.toLocaleString('pt-BR')}
@@ -907,9 +926,13 @@ const Metas = () => {
             </ProgressMeta>
 
             <ButtonRow>
-              <Button onClick={() => setModalMeta(meta)}>
-                💰 Registrar venda
-              </Button>
+              <ButtonVenda onClick={() => setModalMeta(meta)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Registrar venda
+              </ButtonVenda>
             </ButtonRow>
 
             {meta.vendas && meta.vendas.length > 0 && (
@@ -933,7 +956,7 @@ const Metas = () => {
         );
       })}
 
-      {/* Metas concluídas (NOVO VISUAL TECNOLÓGICO) */}
+      {/* Metas concluídas */}
       {metasConcluidas.length > 0 && (
         <>
           <SectionTitle>🏆 Metas Concluídas</SectionTitle>
@@ -1011,12 +1034,10 @@ const Metas = () => {
             </Field>
 
             <ButtonRow>
-              <ButtonGhost onClick={() => setModalMeta(null)}>
-                Cancelar
-              </ButtonGhost>
-              <Button onClick={registrarVenda}>
+              <ButtonGhost onClick={() => setModalMeta(null)}>Cancelar</ButtonGhost>
+              <ButtonVenda onClick={registrarVenda} style={{ flex: 1 }}>
                 ✓ Registrar
-              </Button>
+              </ButtonVenda>
             </ButtonRow>
           </Modal>
         </ModalOverlay>
@@ -1041,8 +1062,8 @@ const Metas = () => {
               <div className="value">
                 R$ {calcularProximoObjetivo(metaBatida).toLocaleString('pt-BR')}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#a8d5b8', marginTop: 4 }}>
-                Seu próximo objetivo
+              <div className="bonus">
+                + Bônus de início: R$ {Math.floor(metaBatida.objetivo * 0.1).toLocaleString('pt-BR')}!
               </div>
             </NovoDesafioBox>
 
@@ -1053,10 +1074,7 @@ const Metas = () => {
               🚀 Aceitar novo desafio
             </ButtonGold>
 
-            <ButtonGhost
-              onClick={() => setMetaBatida(null)}
-              style={{ marginTop: 8 }}
-            >
+            <ButtonGhost onClick={() => setMetaBatida(null)} style={{ marginTop: 8 }}>
               Depois
             </ButtonGhost>
           </ModalParabens>
