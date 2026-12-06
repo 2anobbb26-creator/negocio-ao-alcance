@@ -14,6 +14,14 @@ const Page = styled.div`
   max-width: 900px;
   margin: 0 auto;
   padding: 32px 20px 80px;
+
+  @media (max-width: 768px) {
+    padding: 24px 16px 80px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 20px 12px 80px;
+  }
 `;
 
 const Title = styled.h1`
@@ -21,12 +29,21 @@ const Title = styled.h1`
   font-weight: 800;
   color: #eef4ff;
   margin: 0 0 8px;
+
+  @media (max-width: 480px) {
+    font-size: 1.4rem;
+  }
 `;
 
 const Subtitle = styled.p`
   color: #a8b8d8;
   font-size: 0.95rem;
   margin: 0 0 28px;
+
+  @media (max-width: 480px) {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
 `;
 
 const Card = styled.div`
@@ -36,6 +53,12 @@ const Card = styled.div`
   border: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: 16px;
   animation: ${fadeInUp} 0.5s ease-out;
+
+  @media (max-width: 480px) {
+    padding: 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
 `;
 
 const GoalTitle = styled.h3`
@@ -45,6 +68,11 @@ const GoalTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: 10px;
+
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+    gap: 8px;
+  }
 `;
 
 const GoalValue = styled.div`
@@ -52,12 +80,21 @@ const GoalValue = styled.div`
   font-size: 1.6rem;
   font-weight: 800;
   margin-bottom: 4px;
+
+  @media (max-width: 480px) {
+    font-size: 1.2rem;
+  }
 `;
 
 const GoalMeta = styled.div`
   color: #8899aa;
   font-size: 0.85rem;
   margin-bottom: 16px;
+
+  @media (max-width: 480px) {
+    font-size: 0.75rem;
+    margin-bottom: 12px;
+  }
 `;
 
 const ProgressBar = styled.div`
@@ -66,6 +103,10 @@ const ProgressBar = styled.div`
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 10px;
+
+  @media (max-width: 480px) {
+    height: 8px;
+  }
 `;
 
 const ProgressFill = styled.div`
@@ -82,6 +123,12 @@ const ProgressMeta = styled.div`
   font-size: 0.75rem;
   color: #a8b8d8;
   font-weight: 700;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  @media (max-width: 480px) {
+    font-size: 0.68rem;
+  }
 `;
 
 const Button = styled.button`
@@ -97,15 +144,52 @@ const Button = styled.button`
   transition: all 0.2s;
 
   &:hover { transform: translateY(-2px); }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 14px;
+    font-size: 0.88rem;
+  }
 `;
 
 const Empty = styled.div`
   text-align: center;
   padding: 60px 20px;
   color: #8899aa;
-  
-  .icon { font-size: 3rem; margin-bottom: 12px; }
-  h3 { color: #eef4ff; margin: 0 0 8px; }
+
+  .icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+
+    @media (max-width: 480px) {
+      font-size: 2.2rem;
+    }
+  }
+
+  h3 {
+    color: #eef4ff;
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+
+    @media (max-width: 480px) {
+      font-size: 0.98rem;
+    }
+  }
+
+  p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+
+    @media (max-width: 480px) {
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 40px 14px;
+  }
 `;
 
 // ─── COMPONENTE ────────────────────────────────────────────
@@ -170,7 +254,9 @@ const Metas = () => {
             <GoalTitle>
               {meta.emoji} {meta.titulo}
             </GoalTitle>
-            <GoalValue>R$ {meta.atual.toLocaleString('pt-BR')} / R$ {meta.objetivo.toLocaleString('pt-BR')}</GoalValue>
+            <GoalValue>
+              R$ {meta.atual.toLocaleString('pt-BR')} / R$ {meta.objetivo.toLocaleString('pt-BR')}
+            </GoalValue>
             <GoalMeta>
               Criada em {new Date(meta.criadaEm).toLocaleDateString('pt-BR')}
               {meta.prazo && ` · Prazo: ${new Date(meta.prazo).toLocaleDateString('pt-BR')}`}

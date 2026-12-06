@@ -17,11 +17,28 @@ const Container = styled.div`
   text-align: center;
   animation: ${fadeInUp} 0.6s ease-out;
   margin: 24px 0;
+
+  @media (max-width: 768px) {
+    padding: 24px 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 20px 16px;
+    border-radius: 16px;
+    margin: 16px 0;
+  }
 `;
 
 const Icon = styled.div`
   font-size: 3rem;
   margin-bottom: 12px;
+
+  @media (max-width: 480px) {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+  }
 `;
 
 const Title = styled.h2`
@@ -29,6 +46,10 @@ const Title = styled.h2`
   font-weight: 800;
   color: #eef4ff;
   margin: 0 0 8px;
+
+  @media (max-width: 480px) {
+    font-size: 1.15rem;
+  }
 `;
 
 const Subtitle = styled.p`
@@ -36,6 +57,11 @@ const Subtitle = styled.p`
   font-size: 0.95rem;
   margin: 0 0 24px;
   line-height: 1.6;
+
+  @media (max-width: 480px) {
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
 `;
 
 const GoalBox = styled.div`
@@ -45,6 +71,12 @@ const GoalBox = styled.div`
   border: 1px solid rgba(74, 222, 128, 0.3);
   border-radius: 16px;
   margin-bottom: 24px;
+
+  @media (max-width: 480px) {
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
 `;
 
 const GoalLabel = styled.div`
@@ -54,6 +86,10 @@ const GoalLabel = styled.div`
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 6px;
+
+  @media (max-width: 480px) {
+    font-size: 0.65rem;
+  }
 `;
 
 const GoalValue = styled.div`
@@ -61,6 +97,10 @@ const GoalValue = styled.div`
   font-size: 2rem;
   font-weight: 800;
   line-height: 1;
+
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
 `;
 
 const Button = styled.button`
@@ -76,7 +116,16 @@ const Button = styled.button`
   box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
   transition: all 0.2s;
 
-  &:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(34, 197, 94, 0.5); }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(34, 197, 94, 0.5);
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
 `;
 
 // ─── COMPONENTE ────────────────────────────────────────────
@@ -97,7 +146,7 @@ const DesafioAvancado = ({ business, onConcluir }) => {
       objetivo,
       atual: 0,
       criadaEm: Date.now(),
-      prazo: Date.now() + 90 * 24 * 60 * 60 * 1000, // 90 dias
+      prazo: Date.now() + 90 * 24 * 60 * 60 * 1000,
     };
 
     const key = `metas_${user.uid}`;
