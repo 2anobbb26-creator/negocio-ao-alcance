@@ -106,7 +106,7 @@ const NavLink = styled(Link)`
   }
 `;
 
-// ─── MENU DROPDOWN ─────────────────────────────────────────
+// ─── MENU DROPDOWN (DESKTOP) ───────────────────────────────
 const DropdownWrapper = styled.div`
   position: relative;
   display: flex;
@@ -134,7 +134,7 @@ const DotsButton = styled.button`
 const DropdownMenu = styled.div`
   position: absolute;
   top: calc(100% + 12px);
-  right: 0; /* Sempre alinhado à direita */
+  right: 0;
   background: rgba(15, 23, 50, 0.98);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(126, 184, 255, 0.2);
@@ -238,7 +238,7 @@ const LogoutBtn = styled.button`
   svg { width: 16px; height: 16px; }
 `;
 
-// ─── MOBILE ────────────────────────────────────────────────
+// ─── MOBILE (topo) ─────────────────────────────────────────
 const MobileActions = styled.div`
   display: none;
   align-items: center;
@@ -310,7 +310,11 @@ const BottomNavItem = styled(Link)`
   text-transform: uppercase;
   transition: all 0.2s;
   position: relative;
-  -webkit-tap-highlight-color: transparent; /* Melhora o toque no mobile */
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 
   svg {
     width: 22px;
@@ -335,6 +339,44 @@ const BottomNavItem = styled(Link)`
   `}
 `;
 
+// ─── MENU "MAIS" (MOBILE) ──────────────────────────────────
+const MobileMoreMenu = styled.div`
+  position: fixed;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 10px);
+  right: 12px;
+  left: 12px;
+  background: rgba(15, 23, 50, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(126, 184, 255, 0.25);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(74, 140, 247, 0.15);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: ${slideDown} 0.2s ease-out;
+`;
+
+const MobileMoreItem = styled(Link)`
+  padding: 14px 16px;
+  color: #a8b8d8;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover, &:active {
+    background: rgba(74, 140, 247, 0.15);
+    color: #fff;
+  }
+`;
+
 // ─── ÍCONES ────────────────────────────────────────────────
 const IcoHome = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>;
 const IcoTarget = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>;
@@ -343,6 +385,7 @@ const IcoUser = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const IcoDots = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="5" r="1" /><circle cx="12" cy="19" r="1" /></svg>;
 const IcoLogout = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>;
 const IcoBrain = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5" /></svg>;
+const IcoMenu = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>;
 
 const getInitials = (name) => name ? name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() : '?';
 
@@ -351,14 +394,25 @@ const Navbar = ({ user, onLogout }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const menuRef = useRef(null);
+  const mobileMoreRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) setMoreOpen(false);
+      if (mobileMoreRef.current && !mobileMoreRef.current.contains(e.target)) {
+        // Fecha o menu "Mais" se clicou fora dele e fora do botão
+        const clickedButton = e.target.closest('[data-mobile-more-button]');
+        if (!clickedButton) setMobileMoreOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
 
   const handleLogout = () => {
@@ -394,6 +448,7 @@ const Navbar = ({ user, onLogout }) => {
                 <DropdownMenu>
                   <DropdownItem to="/consultor" onClick={() => setMoreOpen(false)}>🧠 Consultor Inteligente</DropdownItem>
                   <DropdownItem to="/ferramentas" onClick={() => setMoreOpen(false)}>🧰 Ferramentas</DropdownItem>
+                  <DropdownItem to="/jornada" onClick={() => setMoreOpen(false)}>🗺️ Jornada</DropdownItem>
                   <DropdownItem to="/guia" onClick={() => setMoreOpen(false)}>📚 Guia</DropdownItem>
                   <DropdownItem to="/sobre" onClick={() => setMoreOpen(false)}>💙 Sobre</DropdownItem>
                 </DropdownMenu>
@@ -436,13 +491,37 @@ const Navbar = ({ user, onLogout }) => {
       </Nav>
 
       {user && (
-        <BottomNav>
-          <BottomNavItem to="/" $active={isActive('/')} $iconColor="#7eb8ff"><IcoHome /> Início</BottomNavItem>
-          <BottomNavItem to="/meus-planos" $active={isActive('/meus-planos')} $iconColor="#a855f7"><IcoTarget /> Planos</BottomNavItem>
-          <BottomNavItem to="/consultor" $active={isActive('/consultor')} $iconColor="#a855f7"><IcoBrain /> Consultor</BottomNavItem>
-          <BottomNavItem to="/favoritos" $active={isActive('/favoritos')} $iconColor="#ec4899"><IcoHeart /> Favoritos</BottomNavItem>
-          <BottomNavItem to="/perfil" $active={isActive('/perfil')} $iconColor="#7eb8ff"><IcoUser /> Perfil</BottomNavItem>
-        </BottomNav>
+        <>
+          <BottomNav>
+            <BottomNavItem to="/" $active={isActive('/')} $iconColor="#7eb8ff"><IcoHome /> Início</BottomNavItem>
+            <BottomNavItem to="/meus-planos" $active={isActive('/meus-planos')} $iconColor="#a855f7"><IcoTarget /> Planos</BottomNavItem>
+            <BottomNavItem to="/consultor" $active={isActive('/consultor')} $iconColor="#a855f7"><IcoBrain /> Consultor</BottomNavItem>
+            <BottomNavItem to="/favoritos" $active={isActive('/favoritos')} $iconColor="#ec4899"><IcoHeart /> Favoritos</BottomNavItem>
+            <BottomNavItem to="/perfil" $active={isActive('/perfil')} $iconColor="#7eb8ff"><IcoUser /> Perfil</BottomNavItem>
+
+            {/* 🆕 Botão "Mais" */}
+            <BottomNavItem
+              as="button"
+              type="button"
+              data-mobile-more-button
+              $active={mobileMoreOpen}
+              $iconColor="#7eb8ff"
+              onClick={() => setMobileMoreOpen(v => !v)}
+            >
+              <IcoMenu /> Mais
+            </BottomNavItem>
+          </BottomNav>
+
+          {/* 🆕 Painel "Mais" (Ferramentas, Jornada, Guia, Sobre) */}
+          {mobileMoreOpen && (
+            <MobileMoreMenu ref={mobileMoreRef}>
+              <MobileMoreItem to="/ferramentas" onClick={() => setMobileMoreOpen(false)}>🧰 Ferramentas</MobileMoreItem>
+              <MobileMoreItem to="/jornada" onClick={() => setMobileMoreOpen(false)}>🗺️ Jornada</MobileMoreItem>
+              <MobileMoreItem to="/guia" onClick={() => setMobileMoreOpen(false)}>📚 Guia</MobileMoreItem>
+              <MobileMoreItem to="/sobre" onClick={() => setMobileMoreOpen(false)}>💙 Sobre</MobileMoreItem>
+            </MobileMoreMenu>
+          )}
+        </>
       )}
     </>
   );
