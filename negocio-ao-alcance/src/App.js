@@ -21,6 +21,7 @@ const Jornada = React.lazy(() => import('./pages/Jornada'));
 const Guia = React.lazy(() => import('./pages/Guia'));
 const Sobre = React.lazy(() => import('./pages/Sobre'));
 const Consultor = React.lazy(() => import('./pages/Consultor'));
+const Metas = React.lazy(() => import('./pages/Metas')); // 🆕 NOVA PÁGINA
 const EmailVerification = React.lazy(() => import('./components/EmailVerification'));
 
 // ─── ANIMAÇÕES ─────────────────────────────────────────────
@@ -173,6 +174,11 @@ const AppRoutes = ({ user, handleLogin, handleRegister }) => {
           <Route
             path="/consultor"
             element={<PrivateRoute user={user}><Consultor /></PrivateRoute>}
+          />
+          {/* 🆕 ROTA DE METAS */}
+          <Route
+            path="/metas"
+            element={<PrivateRoute user={user}><Metas /></PrivateRoute>}
           />
         </Routes>
       </Suspense>

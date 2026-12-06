@@ -6,6 +6,7 @@ import { businessData } from '../data/businessData';
 import { businessSteps } from '../data/businessSteps';
 import { useToast } from '../components/Toast';
 import { generatePlanPDF } from '../utils/generatePlanPDF';
+import DesafioAvancado from '../components/DesafioAvancado';
 import { auth } from '../services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
@@ -22,7 +23,7 @@ import {
    FUNÇÕES AUXILIARES (GAMIFICAÇÃO)
    ═══════════════════════════════════════════════════════════ */
 const salvarDiaAtivo = () => {
-  const hoje = new Date().toISOString().split('T')[0]; // Pega apenas YYYY-MM-DD
+  const hoje = new Date().toISOString().split('T')[0];
   const historico = JSON.parse(localStorage.getItem('@app:jornada') || '[]');
   
   if (!historico.includes(hoje)) {
@@ -1333,6 +1334,7 @@ const BusinessStart = () => {
 
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
   const progressPct = steps.length > 0 ? (completedCount / steps.length) * 100 : 0;
+  const isCompleto = steps.length > 0 && completedCount === steps.length;
 
   const toggleStep = (index) => {
     if (!completedSteps[index]) {
@@ -1356,6 +1358,8 @@ const BusinessStart = () => {
       const done = Object.values(newState).filter(Boolean).length;
       if (done === steps.length) {
         showToast('🎉 Parabéns! Você completou todos os passos!', 'success', 4000);
+        // 🆕 MARCA QUE CONCLUIU
+        localStorage.setItem(`concluido_${business.id}`, 'true');
       } else {
         showToast(`✅ Passo ${index + 1} concluído!`, 'success', 1800);
       }
@@ -1472,6 +1476,16 @@ const BusinessStart = () => {
             </ProgressMeta>
           </ProgressWrapper>
         </Hero>
+
+        {/* 🆕 DESAFIO AVANÇADO — aparece só quando concluir tudo */}
+        {isCompleto && (
+          <DesafioAvancado 
+            business={business}
+            onConcluir={() => {
+              showToast('🎯 Desafio adicionado às suas metas!', 'success', 2500);
+            }}
+          />
+        )}
 
         {/* ─── ROTEIRO ──────────────────────────────────── */}
         {steps.length > 0 && (

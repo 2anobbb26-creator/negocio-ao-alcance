@@ -386,6 +386,7 @@ const IcoDots = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const IcoLogout = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>;
 const IcoBrain = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5" /></svg>;
 const IcoMenu = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>;
+const IcoMetas = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /><path d="M12 2v4" /><path d="M12 18v4" /><path d="M2 12h4" /><path d="M18 12h4" /></svg>;
 
 const getInitials = (name) => name ? name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() : '?';
 
@@ -449,6 +450,7 @@ const Navbar = ({ user, onLogout }) => {
                   <DropdownItem to="/consultor" onClick={() => setMoreOpen(false)}>🧠 Consultor Inteligente</DropdownItem>
                   <DropdownItem to="/ferramentas" onClick={() => setMoreOpen(false)}>🧰 Ferramentas</DropdownItem>
                   <DropdownItem to="/jornada" onClick={() => setMoreOpen(false)}>🗺️ Jornada</DropdownItem>
+                  <DropdownItem to="/metas" onClick={() => setMoreOpen(false)}>🎯 Metas</DropdownItem>
                   <DropdownItem to="/guia" onClick={() => setMoreOpen(false)}>📚 Guia</DropdownItem>
                   <DropdownItem to="/sobre" onClick={() => setMoreOpen(false)}>💙 Sobre</DropdownItem>
                 </DropdownMenu>
@@ -512,11 +514,12 @@ const Navbar = ({ user, onLogout }) => {
             </BottomNavItem>
           </BottomNav>
 
-          {/* 🆕 Painel "Mais" (Ferramentas, Jornada, Guia, Sobre) */}
+          {/* 🆕 Painel "Mais" (Ferramentas, Jornada, Metas, Guia, Sobre) */}
           {mobileMoreOpen && (
             <MobileMoreMenu ref={mobileMoreRef}>
               <MobileMoreItem to="/ferramentas" onClick={() => setMobileMoreOpen(false)}>🧰 Ferramentas</MobileMoreItem>
               <MobileMoreItem to="/jornada" onClick={() => setMobileMoreOpen(false)}>🗺️ Jornada</MobileMoreItem>
+              <MobileMoreItem to="/metas" onClick={() => setMobileMoreOpen(false)}>🎯 Metas</MobileMoreItem>
               <MobileMoreItem to="/guia" onClick={() => setMobileMoreOpen(false)}>📚 Guia</MobileMoreItem>
               <MobileMoreItem to="/sobre" onClick={() => setMobileMoreOpen(false)}>💙 Sobre</MobileMoreItem>
             </MobileMoreMenu>
